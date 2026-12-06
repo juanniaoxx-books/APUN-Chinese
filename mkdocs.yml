@@ -1,0 +1,110 @@
+# ---------------------------------------------------------------------------
+# UNIX 环境高级编程 · 中文译注 —— MkDocs + Material
+# 章节页、目录、术语表由 scripts/build_site.py 生成；nav 会自动写入标记区间
+# ---------------------------------------------------------------------------
+site_name: UNIX 环境高级编程
+site_url: https://example.github.io/book/
+site_description: Advanced Programming in the UNIX Environment · 中文译注
+site_author: W. Richard Stevens、Stephen A. Rago
+copyright: 译文仅供学习交流 · 原书版权归原作者与出版方所有
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  font: false
+  favicon: assets/favicon.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\-\.，。；：、！？（）《》]+'
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      title: 本页目录
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      pygments_lang_class: true
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+
+not_in_nav: |
+  /index.md
+  /contents.md
+
+# NAV:START
+nav:
+  - 第一卷　正文:
+      - 第 7 章　进程环境: chapters/ch07.md
+      - 第 8 章　进程控制: chapters/ch08.md
+      - 第 9 章　进程关系: chapters/ch09.md
+      - 第 10 章　信号: chapters/ch10.md
+  - 附录:
+      - 术语表: glossary.md
+      - 关于本书: about.md
+# NAV:END
+
+extra:
+  generator: false
+  homepage: .
+  repo: 
+  # BOOKNAV:START
+  booknav:
+    - text: 首页
+      link: .
+    - text: 目录
+      link: contents/
+    - text: 卷
+      children:
+        - text: 第一卷　正文
+          link: chapters/ch07/
+    - text: 附录
+      children:
+        - text: 术语表
+          link: glossary/
+        - text: 关于本书
+          link: about/
+# BOOKNAV:END
+
+extra_css:
+  - assets/css/book.css
+
+extra_javascript:
+  - assets/js/book.js

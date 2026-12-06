@@ -1,0 +1,84 @@
+{#-
+  数据库系统概念 · 自定义页头
+  在 Material 默认页头的基础上，加入仿 VitePress 的横向主导航（首页 / 目录 / 四卷 / 附录）。
+-#}
+{% set class = "md-header" %}
+{% if "navigation.tabs" not in features %}
+  {% set class = class ~ " md-header--shadow" %}
+{% endif %}
+<header class="{{ class }}" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            {{ config.site_name }}
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            {% if page.meta and page.meta.title %}
+              {{ page.meta.title }}
+            {% else %}
+              {{ page.title }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    {% if config.extra.booknav %}
+      <nav class="md-header__booknav" aria-label="主导航">
+        {% for item in config.extra.booknav %}
+          {% if item.children %}
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>{{ item.text }}</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                {% for sub in item.children %}
+                  <a class="booknav-item" href="{{ sub.link | url }}">{{ sub.text }}</a>
+                {% endfor %}
+              </div>
+            </details>
+          {% else %}
+            <a class="booknav-link" href="{{ item.link | url }}"{% if item.link and item.link.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.text }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if config.extra.alternate %}
+      {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    {% if config.repo_url %}
+      <div class="md-header__source">
+        {% include "partials/source.html" %}
+      </div>
+    {% endif %}
+  </nav>
+</header>

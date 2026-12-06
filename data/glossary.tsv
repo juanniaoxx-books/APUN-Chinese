@@ -1,0 +1,174 @@
+en	zh	note	chapter
+process environment	进程环境	本章主题	7
+process control	进程控制		8
+process relationships	进程关系		9
+signal	信号		10
+command-line argument	命令行参数		7
+environment list	环境表	指向环境字符串的指针数组	7
+environment string	环境字符串	name=value 形式	7
+environment variable	环境变量		7
+start-up routine	启动例程	在 main 之前由内核调用的例程	7
+exit handler	退出处理程序	由 atexit 注册	7
+exit status	退出状态	传给 exit 的参数或 main 的返回值	7
+termination status	终止状态	内核据此告知父进程终止原因	8
+text segment	正文段		7
+stack	栈		7
+heap	堆		7
+memory layout	内存布局		7
+shared library	共享库		7
+dynamic linking	动态链接		7
+memory allocation	内存分配		7
+resource limit	资源限制		7
+soft limit	软限制		7
+hard limit	硬限制		7
+nonlocal jump	非局部跳转	setjmp/longjmp	7
+process identifier	进程标识符	PID	8
+parent process ID	父进程 ID		8
+process ID	进程 ID		8
+zombie process	僵尸进程	已终止但父进程尚未 wait 的进程	8
+orphaned process	孤儿进程	父进程已终止的进程	8
+copy-on-write	写时复制		8
+race condition	竞态条件		8
+interpreter file	解释器文件	首行为 #! 的文件	8
+set-user-ID	设置用户 ID		8
+set-group-ID	设置组 ID		8
+real user ID	实际用户 ID		8
+effective user ID	有效用户 ID		8
+saved set-user-ID	保存的设置用户 ID		8
+superuser	超级用户		8
+privilege	特权		8
+process accounting	进程记账		8
+accounting record	记账记录		8
+nice value	nice 值	进程调度优先级提示值	8
+scheduling priority	调度优先级		8
+clock tick	时钟滴答		8
+process time	进程时间		8
+wall clock time	墙上时钟时间		8
+user CPU time	用户 CPU 时间		8
+system CPU time	系统 CPU 时间		8
+terminal login	终端登录		9
+network login	网络登录		9
+process group	进程组		9
+process group ID	进程组 ID		9
+session	会话		9
+session leader	会话首进程		9
+controlling terminal	控制终端		9
+controlling process	控制进程		9
+foreground process group	前台进程组		9
+background process group	后台进程组		9
+job control	作业控制		9
+job	作业		9
+orphaned process group	孤儿进程组		9
+terminal driver	终端驱动程序		9
+line discipline	线路规程		9
+terminal emulator	终端仿真器		9
+pseudo terminal	伪终端		9
+disposition	处置方式	信号的处理方式	10
+default action	默认动作		10
+signal handler	信号处理程序		10
+signal-catching function	信号捕获函数		10
+catch a signal	捕获信号		10
+ignore a signal	忽略信号		10
+block a signal	阻塞信号		10
+pending signal	未决信号		10
+signal mask	信号掩码		10
+signal set	信号集		10
+reliable signal	可靠信号		10
+unreliable signal	不可靠信号		10
+interrupted system call	被中断的系统调用		10
+reentrant	可重入		10
+async-signal safe	异步信号安全的		10
+signal number	信号编号		10
+job-control signal	作业控制信号		10
+real-time signal	实时信号		10
+queued signal	排队信号		10
+timer	定时器		10
+interval timer	间隔定时器		10
+process termination	进程终止		7
+normal termination	正常终止		7
+abnormal termination	异常终止		7
+file descriptor	文件描述符		7
+standard input	标准输入		7
+standard output	标准输出		7
+standard error	标准错误		7
+buffer	缓冲区		7
+shell	shell	命令解释器，保留原文	7
+kernel	内核		7
+system call	系统调用		7
+library function	库函数		7
+header file	头文件		7
+prototype	原型	函数声明	7
+macro	宏		8
+process	进程		7
+thread	线程		7
+parent process	父进程		8
+child process	子进程		8
+file offset	文件偏移量		8
+permission bit	权限位		8
+command interpreter	命令解释器		8
+shell script	shell 脚本		8
+environment	环境		7
+address space	地址空间		7
+virtual address	虚拟地址		7
+page	页		7
+segment	段		7
+link editor	链接编辑器		7
+loader	装入程序		7
+race	竞态		8
+atomic operation	原子操作		8
+descriptor	描述符		8
+named pipe	命名管道		9
+pipeline	管道线		9
+login shell	登录 shell		9
+tty	tty	终端设备，保留原文	9
+foreground job	前台作业		9
+background job	后台作业		9
+stop signal	停止信号		9
+continue signal	继续信号		10
+asynchronous event	异步事件		10
+exception	异常		10
+hardware fault	硬件故障		10
+core file	core 文件	核心转储文件	10
+signal generation	信号产生		10
+signal delivery	信号递送		10
+signal action	信号动作		10
+signal handler mask	信号处理程序掩码		10
+critical region	临界区		10
+synchronization	同步		10
+environment pointer	环境指针	指向环境表的指针，即 environ	7
+initialized data segment	初始化数据段	亦称数据段	7
+uninitialized data segment	未初始化数据段	亦称 bss 段	7
+bss segment	bss 段	block started by symbol	7
+stack frame	栈帧		7
+volatile variable	易失变量	volatile 限定的变量	7
+token	标记	词法分析/命令解析中的记号	7
+memory allocator	内存分配器		7
+leakage	泄漏	内存泄漏	7
+best-fit	最佳适配	内存分配策略	7
+first-fit	首次适配	内存分配策略	7
+login name	登录名	getlogin 返回的名字	8
+process table	进程表	内核保存进程信息的表	8
+broken-down time	分解时间	struct tm 形式的时间	8
+command processor	命令处理器		8
+security hole	安全漏洞		8
+least-privilege model	最小权限模型		8
+interpreter	解释器		8
+path prefix	路径前缀		8
+binary compatibility	二进制兼容		8
+deadlock	死锁		8
+polling	轮询		8
+interprocess communication	进程间通信	IPC	8
+daemon	守护进程		10
+process group leader	进程组组长		9
+process group lifetime	进程组生命周期		9
+job identifier	作业标识符		9
+shell layers	shell 分层		9
+suspend character	挂起字符		9
+slow system call	慢速系统调用	可能永久阻塞的系统调用	10
+automatic restart	自动重启	被中断系统调用的自动重启	10
+null signal	空信号	信号编号 0	10
+software interrupt	软件中断		10
+hardware exception	硬件异常		10
+uninterruptible power supply	不间断电源	UPS	10
+alternate stack	备用栈	sigaltstack 使用的栈	10
+process context	进程上下文		8

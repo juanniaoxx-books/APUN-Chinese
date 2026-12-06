@@ -1,0 +1,15 @@
+book:
+  title: UNIX 环境高级编程
+  en_title: Advanced Programming in the UNIX Environment
+  edition: 第三版
+  authors: W. Richard Stevens、Stephen A. Rago
+  publisher: Addison-Wesley, 2013
+  site_url: https://example.github.io/book/
+  repo: 
+volumes:
+  - {"no": 第一卷, zh: 正文, en: Main}
+chapters:
+  - {num: 7, src: c7.md, vol: 0, zh: 进程环境, en: Process Environment}
+  - {num: 8, src: c8.md, vol: 0, zh: 进程控制, en: Process Control}
+  - {num: 9, src: c9.md, vol: 0, zh: 进程关系, en: Process Relationships}
+  - {num: 10, src: c10.md, vol: 0, zh: 信号, en: Signals}

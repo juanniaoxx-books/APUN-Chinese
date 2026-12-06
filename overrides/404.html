@@ -1,0 +1,16 @@
+{% extends "main.html" %}
+{% block content %}
+<style>
+  .md-sidebar { display: none; }
+  .md-content__inner { max-width: none; }
+  .md-main__inner { display: block; }
+</style>
+<div class="not-found">
+  <h1>404</h1>
+  <p>这一页不在书里。可能是链接已经移动，或者这一章还没有译出。</p>
+  <div class="not-found-actions">
+    <a href="{{ config.site_url | e }}">返回首页</a>
+    <a href="{{ config.site_url | e }}contents/">完整目录</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{#
+  首页的浏览器标题直接用站名，其余页面维持「页面标题 - 站名」。
+#}
+{% block htmltitle %}
+  {% if page and page.is_homepage %}
+    <title>{{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
