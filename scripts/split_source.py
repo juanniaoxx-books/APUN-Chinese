@@ -27,12 +27,27 @@ PARTS = {
 
 
 def auto_parts(text, sections, budget):
-    """在 ## N.x 边界上贪心分组，每片不超过 budget 字符（单节超长则独占一片）。"""
-    idx = [pos for pos, _ in sections]
-    bounds = idx + [len(text)]
-    pieces = [(sections[i][1], text[bounds[i]:bounds[i + 1]]) for i in range(len(sections))]
+    """按 ## N.x 边界分组；单节超长时再按空行块切分（不切断代码围栏）。"""
+    bounds = [pos for pos, _ in sections] + [len(text)]
+    chunks = []
+    for i, (pos, no) in enumerate(sections):
+        body = text[pos:bounds[i + 1]]
+        if len(body) <= budget:
+            chunks.append((no, body))
+            continue
+        blocks = body.split("\n\n")
+        cur, size = [], 0
+        for b in blocks:
+            if cur and size + len(b) + 2 > budget:
+                chunks.append((no, "\n\n".join(cur)))
+                cur, size = [], 0
+            cur.append(b)
+            size += len(b) + 2
+        if cur:
+            chunks.append((no, "\n\n".join(cur)))
+
     groups, cur, size = [], [], 0
-    for no, body in pieces:
+    for no, body in chunks:
         if cur and size + len(body) > budget:
             groups.append(cur)
             cur, size = [], 0
@@ -40,10 +55,21 @@ def auto_parts(text, sections, budget):
         size += len(body)
     if cur:
         groups.append(cur)
+    # 末片过小时并入前一组合
+    if len(groups) > 1 and sum(len(b) for _, b in groups[-1]) < 4000:
+        groups[-2].extend(groups[-1])
+        groups.pop()
+    # 首片过小时并入后一组合
+    if len(groups) > 1 and sum(len(b) for _, b in groups[0]) < 4000:
+        groups[1][:0] = groups[0]
+        groups.pop(0)
+
     out = []
     for gi, g in enumerate(groups):
-        key = chr(ord("A") + gi)
-        out.append((key, g[0][0], g[-1][0], "".join(b for _, b in g)))
+        key = chr(ord("A") + gi) if gi < 26 else "P%d" % gi
+        first, last = g[0][0], g[-1][0]
+        label_first = first if first == last else "%s(%d)" % (first, len(g))
+        out.append((key, label_first, last, "".join(b for _, b in g)))
     return out
 
 

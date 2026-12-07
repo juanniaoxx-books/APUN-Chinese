@@ -211,3 +211,83 @@ Coordinated Universal Time	协调世界时	UTC；较早的手册称格林尼治�
 clock time	时钟时间	亦称墙上时钟时间	1
 entry point	入口点	可进入内核的服务入口，即系统调用	1
 garbage collection	垃圾回收	与内存分配相伴的回收机制	1
+standardization	标准化	ISO、IEEE、The Open Group 等组织对编程环境的规范化	2
+portability	可移植性	标准化工作的主要目标	2
+implementation	实现	与标准（接口规范）相对，标准只规定接口	2
+technical corrigendum	技术勘误	简称 TC，ISO C 曾发布三份	2
+draft standard	草案标准	编号以 P 开头，如 IEEE P1003.1a	2
+real-time	实时	实时扩展与实时接口选项	2
+option code	选项代码	两到三个字符的缩写，用于标识功能领域	2
+functional area	功能领域	可选接口按功能划分的 40 节	2
+Single UNIX Specification	单一 UNIX 规范	SUS，POSIX.1 的超集	2
+Base Specifications	基础规范	单一 UNIX 规范的核心部分，与 POSIX.1 等同	2
+X/Open System Interfaces	X/Open 系统接口	XSI 选项，符合 XSI 的实现才能称为 UNIX 系统	2
+conformance	符合性	厂商须提交符合性声明并通过测试套件	2
+conforming implementation	符合性实现	SVID 与 POSIX.1 一样只规定接口	2
+backward compatibility	向后兼容	实现保留早期发行版（如 SVR3.2、4.3BSD）的特性	2
+nonblocking I/O	非阻塞 I/O	O_NONBLOCK，传统 System V 方法为 O_NDELAY	2
+implementation-defined limit	实现定义的限制	标准化工作要求各实现必须定义的取值	2
+magic number	魔数	硬编码的常量，如用作数组大小的 256、512、1024	2
+compile-time limit	编译时限制	可定义在头文件中，编译时静态取得	2
+runtime limit	运行时限制	需调用 sysconf、pathconf 或 fpathconf 取得	2
+runtime increasable value	运行时可增值	CHARCLASS_NAME_MAX、LINE_MAX 等	2
+runtime invariant value	运行时不变值	与具体文件或目录无关，进程生存期内不变	2
+pathname variable value	路径名可变值	随文件系统类型而变的限制，如 NAME_MAX、PATH_MAX	2
+indeterminate	不确定的	POSIX.1 中指逻辑上无穷大、无实用上界	2
+one's-complement	反码	16 位整数系统的最小值据此给出	2
+two's complement	补码	现代系统通用的整型表示	2
+obsolescent interface	过时接口	严格遵循 POSIX 的应用程序不得使用	2
+numerical limit	数值限制	LONG_BIT、SSIZE_MAX 和 WORD_BIT	2
+feature test macro	功能测试宏	_POSIX_C_SOURCE、_XOPEN_SOURCE 等	2
+primitive system data type	基本系统数据类型	定义于 <sys/types.h> 等头文件，多以 _t 结尾	2
+Berkeley fast file system	伯克利快速文件系统	UFS 是其 SVR4 实现	2
+time-sharing system	分时系统	UNIX 分时系统第六版、第七版通称 Version 6 与 Version 7	2
+test suite	测试套件	厂商用以验证是否符合 UNIX 商标要求	2
+certification	认证	通过后实现方可自称 UNIX 系统	2
+strictly conforming application	严格遵循标准的应用程序	不依赖未定义行为，不使用过时接口	2
+file I/O	文件 I/O	本章主题，与第 5 章的标准 I/O 相对	3
+current file offset	当前文件偏移量	保存在文件表项中，读写操作的起点	3
+file table	文件表	内核为所有打开文件维护的表	3
+file table entry	文件表项	含文件状态标志与当前文件偏移量	3
+v-node	v 节点	含文件类型信息与操作函数指针	3
+v-node table entry	v 节点表项	同一文件在系统中只需一份	3
+i-node	i 节点	含属主、大小与数据块位置等	3
+file descriptor flag	文件描述符标志	如 FD_CLOEXEC，只作用于单个描述符	3
+file status flag	文件状态标志	如读、写、追加、同步、非阻塞	3
+close-on-exec	执行时关闭	FD_CLOEXEC 的语义，exec 时自动关闭	3
+user area	用户区	每进程独立、可被换出的结构	3
+hole	空洞	文件中未写入、读回为 0 的字节	3
+record lock	记录锁	close 时释放，第 14.3 节详述	3
+symbolic link	符号链接	O_NOFOLLOW 时出错，第 4.17 节详述	3
+block special file	块特殊文件	如磁盘设备	3
+character special file	字符特殊文件	如终端设备	3
+symbolic constant	符号常量	如 STDIN_FILENO、SEEK_SET	3
+socket	套接字	lseek 对其返回 ESPIPE	3
+record-oriented device	面向记录的设备	如磁带，一次最多返回一条记录	3
+data size model	数据大小模型	如 ILP32_OFF32、LP64_OFF64	3
+I/O redirection	I/O 重定向	shell 在标准输入/输出上打开文件	3
+read-ahead	预读	检测到顺序读时多读一些数据	3
+cache	高速缓存	已读数据留在内存中，加速后续访问	3
+buffer cache	缓冲区高速缓存	传统实现中多数磁盘 I/O 经过它	3
+page cache	页高速缓存	以页为单位管理的高速缓存	3
+delayed write	延迟写	数据先排入内核队列，稍后写盘	3
+time-of-check-to-time-of-use (TOCTTOU)	检查时到使用时	两次基于文件的调用非原子导致的漏洞	3
+filename truncation	文件名截断	传统 System V 静默截断超长文件名	3
+name component	文件名分量	路径名中以斜杠分隔的部分	3
+file sharing	文件共享	多个进程打开同一文件的语义	3
+append	追加	O_APPEND 在每次写前定位到末尾	3
+truncate	截断	O_TRUNC 把文件长度置 0	3
+descriptor duplication	描述符复制	dup、dup2 与 fcntl 的 F_DUPFD	3
+access mode	访问模式	O_RDONLY、O_WRONLY、O_RDWR 等，用 O_ACCMODE 取出	3
+file size	文件大小	保存在 i 节点表项中	3
+mag tape	磁带	ioctl 操作的典型设备	3
+STREAMS	STREAMS	ioctl 收入规范时相关的设备框架	3
+buffer size	缓冲区大小	影响 read/write 的系统调用次数	3
+I/O efficiency	I/O 效率	第 3.9 节的主题	3
+disk block	磁盘块	ls -ls 输出中的块数	3
+virtual file system	虚拟文件系统	Sun 的 VFS，v 节点的由来	3
+terminal device	终端设备	标准输入/输出的常见来源	3
+device driver	设备驱动程序	可各自定义 ioctl 命令	3
+temporary file	临时文件	先写后读的中间文件	3
+open file descriptor table	打开文件描述符表	每个进程表项内都有一份	3
+synchronization mechanism	同步机制	延迟写、O_SYNC、fsync 等刷盘手段	3

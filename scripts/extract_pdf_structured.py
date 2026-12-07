@@ -70,13 +70,34 @@ def block_lines(block):
     return out
 
 
+def _span_join(spans) -> str:
+    """拼接同一行的 span：相邻 span 之间有明显水平间隙时补一个空格。"""
+    out = []
+    prev = None
+    for s in spans:
+        t = s["text"]
+        if not t:
+            continue
+        if prev is not None:
+            gap = s["bbox"][0] - prev["bbox"][2]
+            if gap > 1.0 and not prev["text"].endswith((" ", "\u00a0")) and not t.startswith((" ", "\u00a0")):
+                out.append(" ")
+        out.append(t)
+        prev = s
+    return clean_text("".join(out))
+
+
 def block_text(block) -> str:
-    return clean_text("".join(s["text"] for ln in block.get("lines", []) for s in ln.get("spans", [])))
+    return "".join(_span_join(ln.get("spans", [])) for ln in block.get("lines", []))
 
 
 def is_code(block) -> bool:
-    if re.search(r"(^|\n)\s*\$\s", block_text(block)):
+    text = block_text(block)
+    if re.search(r"(^|\n)\s*\$\s", text):
         return True
+    sizes = [s["size"] for ln in block.get("lines", []) for s in ln.get("spans", []) if s["text"].strip()]
+    if sizes and max(sizes) >= 9.5 and re.match(r"^\s*(?:\d+\.|\u2022)\s*[A-Z(\u4e00-\u9fff]", text):
+        return False
     total = courier = 0
     for ln in block.get("lines", []):
         for s in ln.get("spans", []):
@@ -148,9 +169,16 @@ def code_text(block, base_x: float | None = None) -> str:
 
 
 def line_text(ln) -> str:
+    spans = ln.get("spans", [])
     segs = []
-    for s in ln.get("spans", []):
+    prev = None
+    for s in spans:
         t = clean_text(s["text"])
+        if prev is not None and t and not t[:1].isspace() and not prev["text"][-1:].isspace():
+            if s["bbox"][0] - prev["bbox"][2] > 1.0:
+                t = " " + t
+        if t.strip() or t:
+            prev = {"text": s["text"], "bbox": s["bbox"]}
         code = "Courier" in s["font"]
         if segs and segs[-1][0] == code:
             segs[-1] = (code, segs[-1][1] + t)
@@ -203,7 +231,8 @@ def heading_of(block):
         return None
     m = re.match(r"^(\d+(?:\.\d+)+)\s*(.*)$", text)
     if m and min(sizes) >= 11:
-        return 2, (m.group(1) + " " + m.group(2)).strip()
+        level = 2 if m.group(1).count(".") == 1 else 3
+        return level, (m.group(1) + " " + m.group(2)).strip()
     if 9.5 <= max(sizes) <= 11.5:
         return 3, text
     return None
@@ -216,6 +245,7 @@ def figure_caption(block):
     if max(round(s["size"], 1) for s in spans) > 8.6:
         return None
     text = WS_RE.sub(" ", block_text(block).replace("\n", " ")).strip()
+    text = re.sub(r"^(Figure\s+\d+\.\d+)(?=[A-Za-z])", r"\1 ", text)
     m = re.match(r"^Figure\s+(\d+\.\d+)\s+(.*)$", text)
     if not m:
         return None
@@ -370,7 +400,16 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
                                 kept.append(e)
                             continue
                         txt = e[1]
-                        if len(txt) > 80 and txt.rstrip().endswith((".", "!", "?")):
+                        if e[0] == "note":
+                            # 图前 8pt 块：只有以句末标点收尾的长段才是原书注记，其余是图内标签/表格
+                            t = txt.rstrip()
+                            if len(txt) > 100 and t.endswith((".", ":", "?", "!", "\u201d")):
+                                kept.append(e)
+                            continue
+                        # 图前的正文：编号列表项整条保留；长句也要保留（原书常在图前放一句引导语）
+                        if re.match(r"^\s*\d+\.\s+[A-Z]", txt) or re.match(r"^\s*\u2022\s", txt):
+                            kept.append(e)
+                        elif len(txt) > 80 and txt.rstrip().endswith((".", "!", "?")):
                             kept.append(e)
                     zone = kept
                     flush_zone()
@@ -389,12 +428,12 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
 
             courier, total = courier_counts(b)
             if is_code(b):
-                zone.append(("code", b, b["bbox"][0], courier, total))
+                zone.append(("code", b, b["bbox"][0], courier, total, maxsize))
                 continue
 
             sizes = [round(s["size"], 1) for ln in b.get("lines", []) for s in ln.get("spans", [])]
             if sizes and max(sizes) <= 8.6:
-                zone.append(("note", note_text(b), b["bbox"][0], courier, total))
+                zone.append(("note", note_text(b), b["bbox"][0], courier, total, maxsize))
                 continue
 
             para = prose_text(b)
@@ -402,9 +441,24 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
                 continue
             if is_body_para(b):
                 flush_zone()
-                emit_para(para, b["bbox"][0])
+                if "\u2022" in para:
+                    for seg in re.split(r"(?=\u2022)", para):
+                        seg = seg.strip()
+                        if not seg:
+                            continue
+                        if seg.startswith("\u2022"):
+                            emit_para("\u2022 " + seg[1:].strip(), b["bbox"][0])
+                        else:
+                            emit_para(seg, b["bbox"][0])
+                elif re.match(r"^\d{1,2}\.\s", para) and re.search(r"\s\d{1,2}\.\s", para):
+                    for seg in re.split(r"(?=\s\d{1,2}\.\s)", para):
+                        seg = seg.strip()
+                        if seg:
+                            emit_para(seg, b["bbox"][0])
+                else:
+                    emit_para(para, b["bbox"][0])
             else:
-                zone.append(("text", para, b["bbox"][0], courier, total))
+                zone.append(("text", para, b["bbox"][0], courier, total, maxsize))
 
         if stopped:
             break

@@ -73,6 +73,8 @@ not_in_nav: |
 nav:
   - 第一卷　正文:
       - 第 1 章　UNIX 系统概述: chapters/ch01.md
+      - 第 2 章　UNIX 标准化与实现: chapters/ch02.md
+      - 第 3 章　文件 I/O: chapters/ch03.md
       - 第 7 章　进程环境: chapters/ch07.md
       - 第 8 章　进程控制: chapters/ch08.md
       - 第 9 章　进程关系: chapters/ch09.md
