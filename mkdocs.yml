@@ -91,6 +91,8 @@ nav:
       - 第 17 章　高级 IPC: chapters/ch17.md
       - 第 18 章　终端 I/O: chapters/ch18.md
       - 第 19 章　伪终端: chapters/ch19.md
+      - 第 20 章　数据库函数库: chapters/ch20.md
+      - 第 21 章　与网络打印机通信: chapters/ch21.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

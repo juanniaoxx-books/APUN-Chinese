@@ -748,3 +748,74 @@ driver process	驱动程序进程	pty 的 -d 选项所 fork 并 exec 的程序	1
 driving program	驱动程序	驱动程序进程的简称；图 19.15 中标有该字样的方框	19
 remote mode	远程模式	TIOCREMOTE 置位后，线路规程不处理来自 PTY 主设备的数据	19
 line editing	行编辑	由应用程序自行完成，而不是交给线路规程	19
+database library	数据库函数库	本章开发的库，对外提供 db_open 等七个函数	20
+key–value store	键–值存储	按键存取记录的数据库的别称	20
+dynamic hashing	动态散列	dbm 库使用的散列方案	20
+linear hashing	线性散列	商业数据库常用的动态散列技术，Litwin 1980	20
+extendible hashing	可扩充散列	商业数据库常用的动态散列技术，Fagin 等 1979	20
+concurrency control	并发控制	使多个进程能同时更新同一数据库，如记录锁	20
+handle	句柄	代表已打开数据库的值，见 20.3 节	20
+index file	索引文件	后缀为 .idx，含空闲链表指针、散列表与索引记录	20
+data file	数据文件	后缀为 .dat，存放记录的数据部分	20
+index record	索引记录	形如“链指针、长度、键、数据偏移量、数据长度”，见图 20.2	20
+data record	数据记录	索引记录所指的数据部分，末尾带换行符	20
+free list	空闲链表	被删除、可复用的索引记录串成的链，链头存于索引文件开头	20
+free-list pointer	空闲链表指针	索引文件第 0 个字节处指向空闲链表头的指针	20
+hash table	散列表	索引文件开头的定长指针数组，默认 137 项（NHASH_DEF）	20
+hash chain	散列链	同一散列桶中由索引记录串成的链，链头存于散列表	20
+hash value	散列值	键经 _db_hash 计算后对散列表大小取余的结果	20
+chain pointer	链指针	索引记录开头处指向链中下一条记录的偏移量	20
+fixed-size hash table with chaining	定长散列表	本章索引文件的组织方式，散列冲突用链解决	20
+secondary key	辅助键	主键之外的查找键，本库不支持	20
+opaque handle	不透明句柄	如 DBHANDLE，调用者只见指针而不知其内部结构	20
+white out	涂白	删除记录时用空格覆盖索引记录中原有内容	20
+centralized	集中式	由单个中心进程完成全部数据库 I/O，见 20.5 节	20
+decentralized	分散式	各函数自行加锁并直接做 I/O，本章采用的设计	20
+coarse-grained locking	粗粒度加锁	每次操作都对整个数据库加锁	20
+fine-grained locking	细粒度加锁	只锁散列链、空闲链表等局部范围	20
+read lock	读锁	对文件某段范围加的共享锁，由 readw_lock 实现	20
+contention	争用	多个进程同时请求同一处锁的情形	20
+snapshot	快照	遍历看到的是数据库在某一时刻的状态	20
+prime number	质数	散列表大小 137 为质数，取余后分布更均匀	20
+distribution characteristics	分布特性	质数取余散列把键均匀分到各条链	20
+last-in, first-out	后进先出	被删除记录插入空闲链表头部，取出时用首次适配	20
+sanity check	健全性检查	对索引记录末尾换行符等假设的校验	20
+frequency scaling	频率调节	按负载调整 CPU 时钟频率的省电功能	20
+static library	静态库	由 ar 打包的 libapue_db.a	20
+transaction	事务	需要恢复到一致状态的数据库操作单元	20
+Internet Printing Protocol (IPP)	Internet 打印协议	构建在 HTTP 之上的网络打印协议，本章用 1.1 版	21
+Requests For Comments (RFC)	请求注解	IETF 的标准文档系列，IPP 由 RFC 2911、2910、2616 等规定	21
+Printer Working Group	打印机工作组	PWG，隶属于 IEEE，起草 IPP 草案标准	21
+candidate standard	候选标准	如 5100.12-2011，规定各符合性级别必须支持的 IPP 特性	21
+conformance level	符合性级别	按必须支持的特性分组的级别，每级对应一个协议版本	21
+print spooling system	打印假脱机系统	LPD、CUPS 等；总表 print spooler 译作“打印假脱机程序”	21
+print spooler daemon	打印假脱机守护进程	printd，原文亦作 printer spooling daemon；总表 print spooler 为“打印假脱机程序”	21
+spooling area	假脱机区	保存待打印文件副本的区域	21
+entity body	实体主体	HTTP 报文首部之后的数据部分，本例中即 IPP 首部加文件内容	21
+start line	起始行	HTTP 请求或应答报文的第一行	21
+header line	首部行	HTTP 首部中的一行，形如“属性名: 值”	21
+Uniform Resource Locator (URL)	统一资源定位符	起始行中描述服务器与协议的部分	21
+status code	状态码	HTTP 应答状态行中的数字码，如 200；IPP 应答中为操作状态码	21
+end-of-attributes tag	属性结束标记	标记 0x03，界定 IPP 首部属性区的末尾	21
+attribute tag	属性标记	界定操作、作业、打印机等属性组的标记（RFC 2910 第 3.5.1 节）	21
+value tag	值标记	指明属性值格式的标记，如整数、字符串、日期（第 3.5.2 节）	21
+bitmask	位掩码	用一个整数的各位表示多个请求标志，本例只用了 PR_TEXT	21
+buffer overrun	缓冲区溢出	审计守护进程源码时须查找的典型漏洞	21
+denial-of-service attack	拒绝服务攻击	反复连接却不发数据，使他人无法提交打印作业	21
+request header	请求首部	客户 print 命令发送的 printreq 结构	21
+job name	作业名	请求首部中的 jobnm 字段，超长时截去开头并前加省略号	21
+job file	作业文件	/var/spool/printer/jobno，记录下一个作业号，以记录锁防止多实例	21
+job number	作业号	单调递增并写入作业文件，回绕处理留作习题	21
+pending job	待处理作业	已排入队列、尚未送往打印机的作业	21
+doubly linked list	双向链表	job 链表与 worker_thread 链表	21
+tail pointer	尾指针	jobtail；作业需加到链表尾部，故须记住尾指针	21
+privileged port	特权端口	小于 1024，绑定需超级用户特权；原文亦称 reserved port	21
+control file	控制文件	/var/spool/printer/reqs/jobid，存放该请求的 printreq 结构	21
+printer thread	打印机线程	printer_thread 运行的线程，独占与打印机的通信	21
+log function	日志函数	util.c 中的 log_msg、log_sys、log_quit 等	21
+Universal Resource Identifier (URI)	统一资源标识符	必选属性 printer-uri，本例为 http://printer_name/ipp	21
+autosense	自动感知	打印机自行判断文档格式；Phaser 8560 无法关闭该特性	21
+backspace	退格符	先发送 \b 破坏自动感知，使 PostScript 源码按纯文本打印	21
+informational message	信息性消息	HTTP 1xx 应答（如 100 Continue），解析时忽略并继续读取	21
+reason string	原因字符串	状态行中状态码之后的文本消息，出错时记入日志	21
+union	联合	把 16 位整数与 2 个字节重叠存放，以逐字节写入 IPP 首部	21

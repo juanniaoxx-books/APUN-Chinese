@@ -28,3 +28,5 @@ chapters:
   - {num: 17, src: c17.md, vol: 0, zh: 高级 IPC, en: Advanced IPC}
   - {num: 18, src: c18.md, vol: 0, zh: 终端 I/O, en: Terminal I/O}
   - {num: 19, src: c19.md, vol: 0, zh: 伪终端, en: Pseudo Terminals}
+  - {num: 20, src: c20.md, vol: 0, zh: 数据库函数库, en: A Database Library}
+  - {num: 21, src: c21.md, vol: 0, zh: 与网络打印机通信, en: Communicating with a Network Printer}
