@@ -94,10 +94,12 @@ work/                    抽取的原文、译文草稿、导读（运行脚本�
 
 ## 五、发布到 GitHub Pages
 
-1. 新建仓库，把目录推送到 `main`；
-2. 修改 `mkdocs.yml` 的 `site_url` 与 `extra.repo`；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送后 `.github/workflows/deploy.yml` 自动构建发布。
+本站已发布在 **https://juanniaoxx.github.io/APUN-Chinese/**，仓库：**https://github.com/juanniaoxx/APUN-Chinese**。
+
+- `mkdocs.yml` 的 `site_url` 与 `extra.repo` 已按该仓库配置；
+- 仓库 Settings → Pages → Source 选 **GitHub Actions**（已启用）；
+- 推送到 `main` 后 `.github/workflows/deploy.yml` 会自动运行 `scripts/build_site.py` + `mkdocs build --strict` 并发布；
+- 仓库只保存译文源文件（`cN.md`、`images/`、`data/glossary.tsv`、脚本与主题），`docs/chapters/`、`docs/images/`、`site/`、`work/` 与原书 PDF 均由 `.gitignore` 排除，构建时重新生成。
 
 ## 六、说明
 
