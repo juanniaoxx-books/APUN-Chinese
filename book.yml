@@ -20,3 +20,5 @@ chapters:
   - {num: 9, src: c9.md, vol: 0, zh: 进程关系, en: Process Relationships}
   - {num: 10, src: c10.md, vol: 0, zh: 信号, en: Signals}
   - {num: 11, src: c11.md, vol: 0, zh: 线程, en: Threads}
+  - {num: 12, src: c12.md, vol: 0, zh: 线程控制, en: Thread Control}
+  - {num: 13, src: c13.md, vol: 0, zh: 守护进程, en: Daemon Processes}

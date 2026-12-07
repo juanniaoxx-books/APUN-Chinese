@@ -83,6 +83,8 @@ nav:
       - 第 9 章　进程关系: chapters/ch09.md
       - 第 10 章　信号: chapters/ch10.md
       - 第 11 章　线程: chapters/ch11.md
+      - 第 12 章　线程控制: chapters/ch12.md
+      - 第 13 章　守护进程: chapters/ch13.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

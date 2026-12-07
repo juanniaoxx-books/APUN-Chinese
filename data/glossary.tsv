@@ -448,3 +448,60 @@ barrier count	屏障计数	pthread_barrier_init 的 count 参数	11
 process-shared attribute	进程共享属性	pshared 参数，PTHREAD_PROCESS_SHARED 或 PTHREAD_PROCESS_PRIVATE	11
 process-shared	进程共享	不同进程的线程也可获取同一把锁	11
 Thread Process-Shared Synchronization option	线程进程共享同步选项	单一 UNIX 规范中已为强制选项	11
+thread limit	线程限制	用 sysconf 的 _SC_THREAD_* 名称查询，见图 12.1	12
+attribute object	属性对象	对应用程序不透明的属性集合，如 pthread_attr_t	12
+thread stack	线程栈	每个线程私有的栈，由 stackaddr 与 stacksize 属性描述	12
+stack address	栈地址	stackaddr 属性，指用作线程栈的内存中最低的可寻址地址	12
+stack size	栈大小	stacksize 属性，取值不得小于 PTHREAD_STACK_MIN	12
+guard size	保护区大小	guardsize 属性，决定栈末尾保护缓冲区的大小，设为 0 即禁用	12
+guard buffer	保护缓冲区	栈末尾用于防止栈溢出的保护区域，溢出时应用程序收到错误	12
+synchronization attribute	同步属性	互斥量、读写锁、条件变量、屏障等同步对象的属性总称，见 12.4 节	12
+synchronization object	同步对象	互斥量、读写锁、条件变量、屏障等	12
+robust attribute	健壮属性	可取 PTHREAD_MUTEX_STALLED 或 PTHREAD_MUTEX_ROBUST	12
+robust mutex	健壮互斥量	持有者未解锁即终止时，后继线程以 EOWNERDEAD 取得该锁并可能需恢复状态	12
+type attribute	类型属性	PTHREAD_MUTEX_NORMAL 等四种互斥量类型	12
+recursive mutex	递归互斥量	同一线程可在未解锁时重复加锁，需维护锁计数	12
+lock count	锁计数	递归互斥量记录加锁次数，解锁次数与加锁次数相同才释放	12
+clock attribute	时钟属性	条件变量的第二个属性，决定 pthread_cond_timedwait 用哪个时钟求值	12
+padding	填充	结构体中预留的填充字段，可替换成互斥量	12
+concurrency	并发	多个线程同时访问共享数据所引发的问题	12
+thread-safe	线程安全的	可由多个线程同时安全调用，但不保证对信号处理程序可重入	12
+thread-private data	线程专有数据	与 thread-specific data（线程私有数据）同义，原文并列使用	12
+key	键	pthread_key_t，每个线程把一个数据地址与同一个键相关联	12
+destructor function	析构函数	线程退出时以数据地址为参数调用，用于释放线程私有数据	12
+cancelability state	可取消性状态	PTHREAD_CANCEL_ENABLE 或 PTHREAD_CANCEL_DISABLE	12
+cancelability type	可取消性类型	PTHREAD_CANCEL_DEFERRED 或 PTHREAD_CANCEL_ASYNCHRONOUS	12
+cancellation point	取消点	线程在此检查是否有未决的取消请求并对其采取行动	12
+cancellation request	取消请求	由 pthread_cancel 提出，可保持未决状态	12
+deferred cancellation	延迟取消	默认类型，到达取消点时才真正取消	12
+asynchronous cancellation	异步取消	线程可在任意时刻被取消，不必到达取消点	12
+compute bound	计算密集型	长时间不调用取消点函数的程序，需自行调用 pthread_testcancel	12
+message catalog	消息目录	图 12.15 中 catopen 等函数所操作的对象	12
+fork handler	fork 处理程序	由 pthread_atfork 注册，分 prepare、parent、child 三种	12
+locking hierarchy	锁的层次结构	各模块按固定顺序加锁；prepare 处理程序须按注册逆序调用	12
+unlocked I/O	非加锁 I/O	以 _unlocked 结尾的字符 I/O 例程，须自行用 flockfile 保护	12
+bootstrap	自举	系统启动过程，内核进程在此期间启动	13
+session ID	会话 ID	即会话首进程的进程 ID，ps 输出的 SID 列	13
+kernel process	内核进程	父进程 ID 为 0，随系统自举启动，生存期与整个系统相同	13
+kernel daemon	内核守护进程	ps 输出中名字位于方括号内，如 kswapd、nfsd	13
+pageout daemon	页换出守护进程	kswapd 的别称，随时间缓慢回写脏页以回收内存	13
+virtual memory	虚拟内存	kswapd 所支撑的子系统	13
+dirty page	脏页	已修改、尚未写回磁盘的页	13
+journal	日志	ext4 的日志机制，由 jbd 守护进程实现；勿与 13.4 的日志消息混淆	13
+run level	运行级别	init 据此启动不同的系统服务	13
+remote procedure call	远程过程调用	RPC，把程序号映射到网络端口号	13
+console device	控制台设备	守护进程不应直接向其写入，许多工作站上运行窗口系统	13
+Network File System	网络文件系统	NFS，nfsd、lockd、rpc.mountd 等守护进程提供支持	13
+user-level daemon	用户级守护进程	父进程为 init，通常已调用 setsid	13
+print spooler	打印假脱机程序	cupsd 的角色	13
+spool directory	假脱机目录	行式打印机假脱机守护进程的工作目录	13
+log message	日志消息	可由内核例程、syslog(3) 或 UDP 端口 514 产生，由 syslogd 读取	13
+log priority mask	日志优先级掩码	setlogmask 设置；优先级未置位的消息不会被记录	13
+facility code	设施代码	syslog 的 facility 参数，见原书图 13.4	13
+ident string	标识串	openlog 的第一个参数，加在每条日志消息之前	13
+single-instance daemon	单实例守护进程	同一时刻只允许一个副本运行	13
+write lock	写锁	对整个文件加锁，用以确认只有一个副本在运行	13
+lock file	锁文件	通常位于 /var/run，文件名为 name.pid	13
+client-server model	客户-服务器模型	服务器等待客户联系并请求服务	13
+server process	服务器进程	守护进程的常见用途	13
+client	客户	请求服务的一方，服务器可回送应答	13
