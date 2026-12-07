@@ -72,6 +72,7 @@ not_in_nav: |
 # NAV:START
 nav:
   - 第一卷　正文:
+      - 第 1 章　UNIX 系统概述: chapters/ch01.md
       - 第 7 章　进程环境: chapters/ch07.md
       - 第 8 章　进程控制: chapters/ch08.md
       - 第 9 章　进程关系: chapters/ch09.md
@@ -94,7 +95,7 @@ extra:
     - text: 卷
       children:
         - text: 第一卷　正文
-          link: chapters/ch07/
+          link: chapters/ch01/
     - text: 附录
       children:
         - text: 术语表

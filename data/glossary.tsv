@@ -172,3 +172,42 @@ hardware exception	硬件异常		10
 uninterruptible power supply	不间断电源	UPS	10
 alternate stack	备用栈	sigaltstack 使用的栈	10
 process context	进程上下文		8
+system utility	系统实用程序	广义操作系统除内核外的软件（shell、实用程序、函数库等）	1
+command-line interpreter	命令行解释器	shell 的定义；与总表 command interpreter（命令解释器）所指角色不同，勿混用	1
+password file	口令文件	通常为 /etc/passwd	1
+encrypted password	加密口令	当代系统已将其移至单独文件（如 /etc/shadow）	1
+root directory	根目录	名为单个字符 /	1
+directory entry	目录项	逻辑上含一个文件名以及描述文件属性的信息结构	1
+hard link	硬链接	多个目录项指向同一文件；第 4 章详述	1
+filename	文件名	不能含斜杠与空字符	1
+pathname	路径名	由一个或多个文件名以斜杠分隔而成	1
+absolute pathname	绝对路径名	以斜杠开头	1
+relative pathname	相对路径名	相对当前工作目录解释	1
+working directory	工作目录	亦称当前工作目录	1
+home directory	主目录	取自口令文件条目	1
+prompt	提示符	shell 打印，如 $	1
+regular file	普通文件	区别于目录、设备等特殊文件	1
+unbuffered I/O	无缓冲 I/O	open/read/write/lseek/close，作用于文件描述符	1
+standard I/O	标准 I/O	带缓冲的 I/O 接口，如 printf、fgets	1
+control character	控制字符	如 ^D（文件结束符）、^C（中断字符）	1
+thread ID	线程 ID	仅在所属进程内有意义	1
+spawn	派生	某些系统对 fork 之后紧跟 exec 的称法	1
+lvalue	左值	可寻址、可被赋值的表达式	1
+fatal error	致命错误	没有恢复动作，只能打印消息后退出	1
+nonfatal error	非致命错误	多为暂时性，可延迟一段时间后重试	1
+exponential backoff	指数退避	每次重试等待更长时间	1
+robustness	健壮性	通过避免异常退出提高	1
+user ID	用户 ID	数值标识，0 为超级用户	1
+system administrator	系统管理员	分配登录名与用户 ID、组 ID	1
+group ID	组 ID	数值标识，用于成组共享文件等资源	1
+group file	组文件	组名到组 ID 的映射，通常为 /etc/group	1
+supplementary group ID	补充组 ID	登录时由 /etc/group 取得，4.2BSD 起支持	1
+floating-point exception	浮点异常	信号 SIGFPE，如除以 0	1
+interrupt key	中断键	通常为 DELETE 或 Control-C，产生 SIGINT	1
+quit key	退出键	通常为 Control-反斜杠，产生 SIGQUIT	1
+calendar time	日历时间	自纪元起的秒数，用 time_t 存放	1
+Epoch	纪元	1970 年 1 月 1 日 00:00:00 UTC	1
+Coordinated Universal Time	协调世界时	UTC；较早的手册称格林尼治标准时间	1
+clock time	时钟时间	亦称墙上时钟时间	1
+entry point	入口点	可进入内核的服务入口，即系统调用	1
+garbage collection	垃圾回收	与内存分配相伴的回收机制	1
