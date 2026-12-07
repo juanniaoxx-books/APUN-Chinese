@@ -291,3 +291,90 @@ device driver	设备驱动程序	可各自定义 ioctl 命令	3
 temporary file	临时文件	先写后读的中间文件	3
 open file descriptor table	打开文件描述符表	每个进程表项内都有一份	3
 synchronization mechanism	同步机制	延迟写、O_SYNC、fsync 等刷盘手段	3
+file type	文件类型	七种：普通文件、目录、块/字符特殊文件、FIFO、套接字、符号链接	4
+file attribute	文件属性	stat 结构所描述的全部属性	4
+directory file	目录文件	含文件名及指向其信息的指针；只有内核可直接写	4
+FIFO	FIFO	亦称命名管道，第 15.5 节详述	4
+mode word	模式字	即 st_mode，编码文件类型与权限位	4
+set-user-ID bit	设置用户 ID 位	执行文件时把有效用户 ID 置为文件所有者	4
+set-group-ID bit	设置组 ID 位	执行文件时把有效组 ID 置为文件组所有者	4
+saved set-group-ID	保存的设置组 ID	与保存的设置用户 ID 成对出现	4
+file access permission	文件访问权限	九个权限位，分用户、组、其他三类	4
+search bit	搜索位	目录的执行位，用于穿过目录	4
+owner	所有者	st_uid	4
+group owner	组所有者	st_gid	4
+file access check	文件访问检查	内核按有效 ID 依次执行四步判定	4
+write permission bit	写权限位	目录的写位只控制目录项的增删	4
+secondary prompt	次级提示符	shell 的续行提示符 >	4
+group ownership	组所有权	新文件的组 ID 继承自所在目录的做法	4
+file mode creation mask	文件模式创建屏蔽字	umask 设置，创建文件时被清除的权限位	4
+sticky bit	粘着位	S_ISVTX，用于目录时限制删除与重命名	4
+saved-text bit	保存正文位	粘着位在较晚 UNIX 版本中的称法	4
+demand paging	需求分页	粘着位由来的历史背景	4
+swap area	交换区	粘着位曾用于保留程序正文	4
+mandatory file and record locking	强制性文件和记录锁	Solaris 上 ls 以 l 标示	4
+file system	文件系统	第 4.14 节描述 UFS 的布局	4
+file system type	文件系统类型	如 UFS、PCFS、HSFS	4
+partition	分区	一个分区可以包含一个文件系统	4
+cylinder group	柱面组	i 节点与数据块的分配单位	4
+link count	链接计数	st_nlink，即指向该 i 节点的目录项数	4
+loop	循环	硬链接或符号链接造成的目录环	4
+special file	特殊文件	块特殊文件与字符特殊文件	4
+device special file	设备特殊文件	第 4.24 节	4
+device number	设备号	存放在 dev_t 中	4
+major device number	主设备号	标识设备驱动程序	4
+minor device number	次设备号	标识具体的子设备	4
+peripheral board	外围板卡	主设备号有时还编码其信息	4
+subdevice	子设备	次设备号所标识者	4
+pseudo file system	伪文件系统	如 Linux 的 devtmpfs	4
+mount table	挂载表	Linux 拼装完整路径名的来源之一	4
+file hierarchy	文件层次结构	ftw、nftw 遍历的对象	4
+directory routine	目录处理例程	opendir、readdir 等一组函数	4
+current working directory	当前工作目录	相对路径名搜索的起点	4
+file time	文件时间	每个文件的三个时间字段	4
+access time	访问时间	st_atim	4
+modification time	修改时间	st_mtim	4
+changed-status time	状态更改时间	st_ctim	4
+timestamp	时间戳	精度由文件系统实现决定	4
+granularity	粒度	以秒或以纳秒计时	4
+dot	点	目录项 .	4
+dot-dot	点点	目录项 ..	4
+regular expression	正则表达式	此处指 shell 的展开模式	4
+archive	归档	tar、cpio 保存并恢复文件时间	4
+standard I/O library	标准 I/O 库	第 5 章主题；由 ISO C 规定，单一 UNIX 规范另有扩展	5
+stream	流	标准 I/O 中与文件关联的对象，区别于 STREAMS	5
+orientation	方向	流的方向：面向字节或面向宽字符	5
+byte oriented	面向字节	对无方向的流使用字节 I/O 函数后确定	5
+wide oriented	面向宽字符	对无方向的流使用多字节 I/O 函数后确定	5
+file pointer	文件指针	类型 FILE *，指向 FILE 对象	5
+buffering	缓冲	标准 I/O 库为每个流自动完成的缓冲	5
+fully buffered	全缓冲	缓冲区填满时才进行实际 I/O	5
+line buffered	行缓冲	输入或输出遇到换行符时进行实际 I/O	5
+unbuffered	无缓冲	库不缓冲字符，如标准错误	5
+flush	刷新	把标准 I/O 缓冲区的内容写出；终端驱动程序中指丢弃缓冲数据	5
+unformatted I/O	无格式 I/O	一次一个字符、一次一行、直接 I/O 三种方式	5
+formatted I/O	格式化 I/O	由 printf 与 scanf 家族处理	5
+character-at-a-time I/O	一次一个字符的 I/O	使用 getc、fgetc、putc、fputc	5
+line-at-a-time I/O	一次一行的 I/O	使用 fgets、fputs	5
+direct I/O	直接 I/O	fread、fwrite 支持的按对象读写	5
+pushback	回推	ungetc 把字符退回本流，实现只须支持一个字符	5
+error flag	错误标志	由 ferror 查询，clearerr 清除	5
+end-of-file flag	文件结束标志	由 feof 查询，clearerr 清除	5
+binary I/O	二进制 I/O	一次读写一个结构或数组	5
+canonical format	规范格式	异构系统之间交换二进制数据的公认格式	5
+heterogeneous system	异构系统	通过网络连接、体系结构不同的系统	5
+file position indicator	文件位置指示器	流中当前的读写位置	5
+conversion specification	转换说明	以百分号开头的格式说明	5
+flags	标志	转换说明的首个可选分量：'、-、+、空格、#、0	5
+field width	字段宽度	格式串中的 fldwidth，转换结果的最小宽度	5
+precision	精度	整数最少位数、小数位数或字符串最大字节数	5
+length modifier	长度修饰符	格式串中的 lenmodifier，如 hh、l、ll、j、z、t、L	5
+conversion type	转换类型	格式串中的 convtype，控制参数如何解释	5
+assignment-allocation character	分配赋值字符	scanf 的可选字符 m，强制分配用于存放字符串的缓冲区	5
+format string	格式字符串	含转换说明的格式串，如 printf 的 format 参数	5
+template string	模板字符串	末六位为 XXXXXX 的路径名模板，供 mkdtemp、mkstemp 使用	5
+read-only segment	只读段	可执行文件中存放字符串字面量的段	5
+segmentation fault	段错误	试图修改只读段内容时产生的信号	5
+memory stream	内存流	没有底层文件、只在内存缓冲区之间传送字节的流	5
+mapped file	映射文件	用 mmap 映射到内存的文件	5
+Alloc Stream Interface (ASI)	分配流接口	基于映射文件、力求减少数据复制的 I/O 库	5

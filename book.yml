@@ -12,6 +12,8 @@ chapters:
   - {num: 1, src: c1.md, vol: 0, zh: UNIX 系统概述, en: UNIX System Overview}
   - {num: 2, src: c2.md, vol: 0, zh: UNIX 标准化与实现, en: UNIX Standardization and Implementations}
   - {num: 3, src: c3.md, vol: 0, zh: 文件 I/O, en: File I/O}
+  - {num: 4, src: c4.md, vol: 0, zh: 文件和目录, en: Files and Directories}
+  - {num: 5, src: c5.md, vol: 0, zh: 标准 I/O 库, en: Standard I/O Library}
   - {num: 7, src: c7.md, vol: 0, zh: 进程环境, en: Process Environment}
   - {num: 8, src: c8.md, vol: 0, zh: 进程控制, en: Process Control}
   - {num: 9, src: c9.md, vol: 0, zh: 进程关系, en: Process Relationships}
