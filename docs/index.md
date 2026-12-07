@@ -25,7 +25,7 @@ hide:
 <!-- STATS:END -->
 </div>
 <div class="cover-actions">
-<a class="cover-btn primary" href="chapters/ch07/">开始阅读</a>
+<a class="cover-btn primary" href="chapters/ch01/">开始阅读</a>
 <a class="cover-btn" href="contents/">完整目录</a>
 <a class="cover-btn" href="glossary/">术语表</a>
 </div>

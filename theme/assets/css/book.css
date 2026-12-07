@@ -2002,6 +2002,14 @@ body {
   }
 }
 
+/* 导读与提示块内容左对齐：避免长标识符把中文行拉出大字距 */
+.md-typeset .admonition,
+.md-typeset .admonition p,
+.md-typeset .admonition li,
+.md-typeset .admonition li p {
+  text-align: left;
+}
+
 /* ---------- 19. 打印 ---------- */
 @media print {
   .md-header,

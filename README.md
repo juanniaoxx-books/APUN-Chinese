@@ -5,10 +5,10 @@
 ## 本书（本项目）
 
 - 原书：W. Richard Stevens、Stephen A. Rago《Advanced Programming in the UNIX Environment》第三版（Addison-Wesley, 2013）。
-- 当前进度：第 7–10 章（进程环境、进程控制、进程关系、信号）已翻译并构建，其余章节待补。
-- 章节源文件：`c7.md`–`c10.md`；插图：`images/ch07/`–`images/ch10/`；术语表：`data/glossary.tsv`。
+- 当前进度：第 1–21 章全部翻译并构建完成（正文 21 章、约 33 万字、218 幅插图；附录 A–C 与索引未译）。
+- 章节源文件：`c1.md`–`c21.md`；插图：`images/ch01/`–`images/ch21/`；术语表：`data/glossary.tsv`（约 820 条）。
 - 构建与预览：`.venv/bin/python scripts/build_site.py`、`.venv/bin/mkdocs build --strict`、`.venv/bin/mkdocs serve`。
-- 本站先发布第 7–10 章；新增章节时在 `book.yml` 的 `chapters` 中追加条目即可。
+- 新增章节时在 `book.yml` 的 `chapters` 中追加条目即可。
 
 
 ## 一、最快路径
