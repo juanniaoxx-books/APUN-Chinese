@@ -672,3 +672,79 @@ command-line option	命令行选项	以 − 开头的单字母选项，字母后
 option string	选项字符串	传给 getopt 的 options 参数，如 "iu:z" 表示 i 与 z 不带参数、u 带参数	17
 getopt	getopt 函数	按单一 UNIX 规范的约定解析命令行选项的函数，支持 optarg、opterr、optind、optopt	17
 identity	身份	凭证所代表的进程身份，内核借此防止应用程序冒充成别的用户	17
+terminal I/O	终端 I/O	第 18 章主题；规范与非规范两种输入处理模式	18
+canonical mode input processing	规范模式输入处理	输入按行组装，一次读请求最多返回一行	18
+noncanonical mode input processing	非规范模式输入处理	输入字符不被组装成行	18
+cooked mode	熟模式	Version 7 及早期 BSD 的旧称：输入成行且处理特殊字符	18
+raw mode	原始模式	输入不成行、也不处理特殊字符，由 tty_raw 设置	18
+cbreak mode	cbreak 模式	输入不成行但处理部分特殊字符，由 tty_cbreak 设置	18
+input queue	输入队列	上限为 MAX_INPUT，满时系统回显响铃字符	18
+output queue	输出队列	大小无公开常量，将满时内核让写进程睡眠	18
+echo	回显	输入字符经输出队列返回终端，由 ECHO 标志控制	18
+special input character	特殊输入字符	POSIX.1 定义 11 个，其余为各实现增补，存于 c_cc 数组（图 18.9）	18
+extended mode	扩展模式	IEXTEN 置位时识别实现定义的扩展特殊字符	18
+line delimiter	行定界符	NL、EOL、EOL2、EOF，加上经 ICRNL 转换的 CR，使 read 返回	18
+terminal attributes	终端属性	termios 结构中的四个标志字段与 c_cc 控制字符	18
+termios structure	termios 结构	<termios.h> 中保存全部可检查和修改的终端特性	18
+mask	掩码	把若干位归为一组并由这组位定义一组取值，如 CSIZE、六个延迟掩码	18
+baud rate	波特率	历史遗留术语，今应称每秒比特数；速率常量形如 B9600	18
+hardware flow control	硬件流量控制	借助 RS-232 的 CTS、RTS、DCD 等信号控制输入或输出	18
+mark parity	标记奇偶校验	奇偶校验位恒为 1，由 CMSPAR 或 PAREXT 配合 PARODD 选择	18
+space parity	空格奇偶校验	奇偶校验位恒为 0，由 CMSPAR 或 PAREXT 配合清 PARODD 选择	18
+framing error	帧错误	带帧错误（BREAK 除外）的字节由 IGNPAR、PARMRK 决定忽略或标记	18
+start-stop control	启动-停止控制	IXON/IXOFF 用 START 与 STOP 字符控制输出或输入	18
+line control	行控制	tcdrain、tcflow、tcflush、tcsendbreak 提供的终端线路控制能力（18.8）	18
+terminal window size	终端窗口大小	保存在 winsize 结构中，改变时内核向前台进程组发 SIGWINCH	18
+winsize structure	winsize 结构	含 ws_row、ws_col 与仅供应用程序解释的两个像素尺寸字段	18
+canonical mode	规范模式	ICANON 置位，输入按行处理，一次 read 最多返回一行	18
+noncanonical mode	非规范模式	关闭 ICANON，改由 MIN 与 TIME 决定 read 何时返回	18
+interbyte timer	字节间计时器	MIN>0 且 TIME>0 时的计时器，收到第一个字节才启动	18
+read timer	读计时器	MIN==0 且 TIME>0 时，调用 read 即启动的计时器	18
+cleartext	明文	在提示符下输入、未经加密的口令，用后应在内存中清零	18
+dumb terminal	哑终端	只能完成清屏、移动光标等字符操作，curses 即面向此类终端	18
+terminal capability	终端能力	termcap 文件与 terminfo 数据库所描述的终端特性及其操作方法	18
+delayed-suspend character	延迟挂起作业控制字符	DSUSP，进程读控制终端时才产生 SIGTSTP	18
+literal-next	字面下一字符	LNEXT，使随后键入的字符失去一切特殊含义	18
+word-erase	删词字符	WERASE，删除前一个词，ALTWERASE 可改变词的边界	18
+erase character	擦除字符	ERASE，擦除行中前一个字符，不回退到行首之前	18
+line-erase character	删行字符	KILL，擦除整行；与发送信号的 kill 函数无关	18
+break condition	BREAK 条件	一串长于发送一个字节所需时间的 0 值位，可由 tcsendbreak 发送	18
+modem control line	调制解调器控制线	CLOCAL 忽略状态线，HUPCL 在最后关闭设备时降下控制线	18
+disable character	禁用字符	把 c_cc 数组某表项置为 _POSIX_VDISABLE 即禁用对应特殊字符	18
+stty command	stty 命令	图 18.7 前六个函数的命令行接口，用标准输入获取和设置选项	18
+getpass function	getpass 函数	关闭回显从控制终端读口令，返回指向静态缓冲区的指针	18
+termcap	termcap	文本文件 /etc/termcap 及读取它的例程，伯克利为 vi 开发	18
+terminfo	terminfo	终端描述的编译版数据库，SVR2 起随 System V 发行	18
+curses	curses	基于 termcap/terminfo 的屏幕操作库，提供原始模式、cbreak 模式等函数	18
+ncurses	ncurses	与 SVR4 curses 接口兼容的免费实现	18
+terminal-generated signal	终端产生的信号	INTR、QUIT、SUSP、DSUSP 经 ISIG 识别后产生的信号	18
+output processing	输出处理	OPOST 置位时按 c_oflag 各标志对输出字符做变换	18
+tab expansion	制表符展开	XTABS（即 TAB3）或 OXTABS 使制表符在输出时展开为空格	18
+parity generation and detection	奇偶校验的生成与检测	由 PARENB 控制，与 INPCK 的输入奇偶校验检查是两回事	18
+input parity check	输入奇偶校验	INPCK 置位时检查输入字符的奇偶性	18
+strip eighth bit	剥除第八位	ISTRIP 置位时输入字节只保留 7 位有效位	18
+carrier detect	载波检测	DCD，CCAR_OFLOW 据此对输出做流量控制	18
+clear-to-send	清除发送	CTS，CCTS_OFLOW 据此对输出做流量控制	18
+request-to-send	请求发送	RTS，CRTS_IFLOW 与 CRTSXOFF 据此对输入做流量控制	18
+data-set-ready	数据装置就绪	DSR，CDSR_OFLOW 据此对输出做流量控制	18
+data-terminal-ready	数据终端就绪	DTR，CDTR_IFLOW 据此对输入做流量控制	18
+pseudo terminal master	伪终端主设备	PTY 主设备一侧，用户进程在其上读写，见图 19.1	19
+pseudo terminal slave	伪终端从设备	PTY 从设备一侧，可成为子进程的控制终端，见图 19.1	19
+PTY	PTY	伪终端的缩写，19.2 节约定，此后正文沿用	19
+terminal semantics	终端语义	伪终端为网络登录模拟出的终端行为	19
+pseudo terminal device driver	伪终端设备驱动程序	为网络连接提供终端语义的驱动程序，见图 9.5	19
+network login server	网络登录服务器	内置伪终端的服务器，如 telnetd、rlogind	19
+escape code	转义码	被仿真终端类型的控制序列，列于 termcap、terminfo	19
+window manager	窗口管理器	窗口系统中管理窗口、调整窗口大小的一方	19
+batch mode	批处理模式	不在终端上交互、由脚本驱动程序的运行方式	19
+XSI option	XSI 选项	单一 UNIX 规范的可选扩展，伪终端函数收录于此	19
+autopush	自动压入	打开特定设备时由系统自动把模块压入 STREAMS 流的设施	19
+stream head	流首	STREAMS 流中与用户进程直接相接的一端	19
+read queue	读队列	STREAMS 流中朝向用户进程方向的消息队列	19
+write queue	写队列	STREAMS 流中朝向设备方向的消息队列	19
+pty program	pty 程序	以伪终端运行另一程序的示例程序，19.5 节	19
+pty_fork	pty_fork 函数	结合打开主设备、fork 与打开从设备的函数，19.4 节	19
+driver process	驱动程序进程	pty 的 -d 选项所 fork 并 exec 的程序	19
+driving program	驱动程序	驱动程序进程的简称；图 19.15 中标有该字样的方框	19
+remote mode	远程模式	TIOCREMOTE 置位后，线路规程不处理来自 PTY 主设备的数据	19
+line editing	行编辑	由应用程序自行完成，而不是交给线路规程	19

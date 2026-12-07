@@ -89,6 +89,8 @@ nav:
       - 第 15 章　进程间通信: chapters/ch15.md
       - 第 16 章　网络 IPC：套接字: chapters/ch16.md
       - 第 17 章　高级 IPC: chapters/ch17.md
+      - 第 18 章　终端 I/O: chapters/ch18.md
+      - 第 19 章　伪终端: chapters/ch19.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

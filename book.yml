@@ -26,3 +26,5 @@ chapters:
   - {num: 15, src: c15.md, vol: 0, zh: 进程间通信, en: Interprocess Communication}
   - {num: 16, src: c16.md, vol: 0, zh: 网络 IPC：套接字, en: 'Network IPC: Sockets'}
   - {num: 17, src: c17.md, vol: 0, zh: 高级 IPC, en: Advanced IPC}
+  - {num: 18, src: c18.md, vol: 0, zh: 终端 I/O, en: Terminal I/O}
+  - {num: 19, src: c19.md, vol: 0, zh: 伪终端, en: Pseudo Terminals}
