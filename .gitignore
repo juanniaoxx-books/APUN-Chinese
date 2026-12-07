@@ -4,3 +4,12 @@ work/
 __pycache__/
 *.pyc
 .DS_Store
+
+# 生成物（由 scripts/build_site.py 在本地与 CI 中重新生成）
+docs/chapters/
+docs/images/
+docs/contents.md
+docs/glossary.md
+
+# 原书 PDF：受版权保护，不入库
+APUN.pdf

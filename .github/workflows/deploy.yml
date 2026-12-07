@@ -31,7 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 由章节源文件生成站点内容
-        run: python scripts/build_docs.py
+        run: python scripts/build_site.py
 
       - name: 构建 MkDocs 站点
         run: mkdocs build --strict
@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{  steps.deployment.outputs.page_url
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: 发布到 GitHub Pages
         id: deployment

@@ -46,12 +46,13 @@ scripts/
   assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
   build_site.py          生成章节页/目录/术语表/导航/封面统计
   check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
+templates/               首页、关于页、mkdocs 模板
+theme/                   CSS、JS、字体、页头与 404 覆写的源副本
+docs/                    站点源（首页、关于、assets）；chapters/ 与 glossary.md 由脚本生成，不入库
 images/chNN/             每章插图
 data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
+TRANSLATION_GUIDE.md     译文规范（术语、图、代码、脚注的体例）
+work/                    抽取的原文、译文草稿、导读（运行脚本时生成，不入库）
 ```
 
 ## 三、逐章操作（手工版）

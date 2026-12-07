@@ -11,7 +11,7 @@
 - 原书 PDF：{{PDF_PATH}}
 - 项目目录：{{SITE_DIR}}
 - 术语总表：data/glossary.tsv
-- 体例规范：work/TRANSLATION_GUIDE.md
+- 体例规范：TRANSLATION_GUIDE.md
 
 【铁律】
 1. 忠实完整：逐段翻译，不删减、不概述、不合并段落；不杜撰原文没有的数据或行为；不为凑字数增写。
@@ -46,7 +46,7 @@
 第 5 步 并行派单（同时最多 3–4 个）
 每个分片一个子代理，提示词必须包含：
 - 角色：负责第 N 章 X 部分的译者。
-- 必读：work/TRANSLATION_GUIDE.md、data/glossary.tsv、work/chN_terms.tsv、work/src/chNN.partX.en.txt。
+- 必读：TRANSLATION_GUIDE.md、data/glossary.tsv、work/chN_terms.tsv、work/src/chNN.partX.en.txt。
 - 输出：work/drafts/chNN.partX.md。
 - 硬性：从 ## N.x 起笔；不写章标题/导读/术语表/锚点；编号与原文一致；逐段完整；术语首现格式；
   图号与处理方式逐条列出（代码块或图片）；不译习题；目标字数区间。
