@@ -30,7 +30,6 @@ hide:
 <a class="cover-btn" href="glossary/">术语表</a>
 </div>
 <div class="cover-foot">
-本次先发布第 7–10 章（进程环境、进程控制、进程关系、信号），其余章节将陆续补上。<br>
 本书译文仅供学习交流，原书版权归原作者与出版方所有。<br>
 排版：Markdown · MkDocs Material（网页）· 阅读时可用右下角 <b>A</b> 调整字号，点击插图可放大。
 </div>

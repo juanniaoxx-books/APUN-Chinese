@@ -1,106 +1,79 @@
-# CS 教材中文译注 · 开箱即用套件
+# UNIX 环境高级编程
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+**Advanced Programming in the UNIX Environment**
 
-## 本书（本项目）
+中文译注 · W. Richard Stevens、Stephen A. Rago · Addison-Wesley, 2013 · 第三版
 
-- 原书：W. Richard Stevens、Stephen A. Rago《Advanced Programming in the UNIX Environment》第三版（Addison-Wesley, 2013）。
-- 当前进度：第 1–21 章全部翻译并构建完成（正文 21 章、约 33 万字、218 幅插图；附录 A–C 与索引未译）。
-- 章节源文件：`c1.md`–`c21.md`；插图：`images/ch01/`–`images/ch21/`；术语表：`data/glossary.tsv`（约 820 条）。
-- 构建与预览：`.venv/bin/python scripts/build_site.py`、`.venv/bin/mkdocs build --strict`、`.venv/bin/mkdocs serve`。
-- 新增章节时在 `book.yml` 的 `chapters` 中追加条目即可。
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/APUN-Chinese/) · [完整目录](https://juanniaoxx.github.io/APUN-Chinese/contents/) · [术语表](https://juanniaoxx.github.io/APUN-Chinese/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/APUN-Chinese)
 
+> 从文件 I/O 到线程与 IPC，逐章讲透 UNIX 系统调用与可移植编程。
 
-## 一、最快路径
+## 导读
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+《UNIX 环境高级编程》是 UNIX/Linux 系统编程的经典之作。全书以 POSIX 接口为主线，从文件 I/O、文件和目录、标准 I/O 库，一路讲到进程环境与控制、信号、线程、高级 I/O、进程间通信和网络 IPC。
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+每个接口都给出函数原型、返回值、errno 语义与可运行示例，并反复提醒不同 UNIX 实现之间的可移植性差异。它既可以作为从头建立知识框架的教材，也可以作为排查系统调用问题的案头参考。
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+**适合读者**：有 C 语言基础、希望理解 libc 与内核边界的人；需要编写守护进程、服务端程序或排查系统调用的工程师。
 
-## 二、目录结构
+**阅读建议**
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs 模板
-theme/                   CSS、JS、字体、页头与 404 覆写的源副本
-docs/                    站点源（首页、关于、assets）；chapters/ 与 glossary.md 由脚本生成，不入库
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-TRANSLATION_GUIDE.md     译文规范（术语、图、代码、脚注的体例）
-work/                    抽取的原文、译文草稿、导读（运行脚本时生成，不入库）
-```
+- 第 1–6 章打底：文件 I/O、文件和目录、标准 I/O 与系统数据文件。
+- 第 7–13 章进入进程、信号、线程与守护进程。
+- 第 14–17 章高级 I/O 与 IPC，第 18–21 章终端、伪终端与两个完整案例。
 
-## 三、逐章操作（手工版）
+## 内容概览
 
-```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
+正文第 1–21 章；附录 A–C 与索引未收录。
 
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
+| 卷 | 主题 | 范围 | 篇数 |
+| --- | --- | --- | --- |
+| 第一卷 | 正文 | 第 1–21 章 | 21 |
 
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
+<details>
+<summary>展开完整章目（21 篇）</summary>
 
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
+- 第 1 章　UNIX 系统概述
+- 第 2 章　UNIX 标准化与实现
+- 第 3 章　文件 I/O
+- 第 4 章　文件和目录
+- 第 5 章　标准 I/O 库
+- 第 6 章　系统数据文件和信息
+- 第 7 章　进程环境
+- 第 8 章　进程控制
+- 第 9 章　进程关系
+- 第 10 章　信号
+- 第 11 章　线程
+- 第 12 章　线程控制
+- 第 13 章　守护进程
+- 第 14 章　高级 I/O
+- 第 15 章　进程间通信
+- 第 16 章　网络 IPC：套接字
+- 第 17 章　高级 IPC
+- 第 18 章　终端 I/O
+- 第 19 章　伪终端
+- 第 20 章　数据库函数库
+- 第 21 章　与网络打印机通信
 
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
+</details>
 
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
+## 译本特色
 
-# 7. 构建
-.venv/bin/python scripts/build_site.py
-.venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
-```
+- 21 章正文全译，示例、errno 与返回值细节完整保留。
+- 218 幅插图按章归档，编号沿用原书。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/APUN-Chinese/glossary/)收录 820 条。
+- 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
 
-## 四、质量闸门
+## 书库导航
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
+同一书架上的全部书目：
 
-## 五、发布到 GitHub Pages
+| 分类 | 书目 |
+| --- | --- |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · **UNIX 环境高级编程** · [Linux/UNIX 系统编程接口](https://juanniaoxx.github.io/Linux-UNIX-/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx.github.io/STL-/) |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx.github.io/DDIA-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
 
-本站已发布在 **https://juanniaoxx.github.io/APUN-Chinese/**，仓库：**https://github.com/juanniaoxx/APUN-Chinese**。
+## 版权说明
 
-- `mkdocs.yml` 的 `site_url` 与 `extra.repo` 已按该仓库配置；
-- 仓库 Settings → Pages → Source 选 **GitHub Actions**（已启用）；
-- 推送到 `main` 后 `.github/workflows/deploy.yml` 会自动运行 `scripts/build_site.py` + `mkdocs build --strict` 并发布；
-- 仓库只保存译文源文件（`cN.md`、`images/`、`data/glossary.tsv`、脚本与主题），`docs/chapters/`、`docs/images/`、`site/`、`work/` 与原书 PDF 均由 `.gitignore` 排除，构建时重新生成。
-
-## 六、说明
-
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+本书译文仅供学习交流。原书版权归 W. Richard Stevens、Stephen A. Rago 与 Addison-Wesley, 2013 所有，请勿用于商业用途。

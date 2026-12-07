@@ -52,6 +52,7 @@
             <a class="booknav-link" href="{{ item.link | url }}"{% if item.link and item.link.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.text }}</a>
           {% endif %}
         {% endfor %}
+        <a class="booknav-link" href="https://juanniaoxx.github.io/CS-Books-Chinese/" target="_blank" rel="noopener" title="返回计算机书库" style="margin-left:0.45rem;padding-left:0.9rem;border-left:1px solid var(--book-rule);border-radius:0;color:var(--book-accent);font-weight:700">书库</a>
       </nav>
     {% endif %}
     {% if config.theme.palette %}
