@@ -24,3 +24,5 @@ chapters:
   - {num: 13, src: c13.md, vol: 0, zh: 守护进程, en: Daemon Processes}
   - {num: 14, src: c14.md, vol: 0, zh: 高级 I/O, en: Advanced I/O}
   - {num: 15, src: c15.md, vol: 0, zh: 进程间通信, en: Interprocess Communication}
+  - {num: 16, src: c16.md, vol: 0, zh: 网络 IPC：套接字, en: 'Network IPC: Sockets'}
+  - {num: 17, src: c17.md, vol: 0, zh: 高级 IPC, en: Advanced IPC}

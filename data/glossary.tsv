@@ -603,3 +603,72 @@ locking primitive	加锁原语	基于二元信号量、可跨线程加锁解锁�
 process-shared mutex attribute	进程共享互斥量属性	PTHREAD_PROCESS_SHARED，使不同进程的线程共享互斥量	15
 open server	开放式服务器	服务器代替客户打开文件，从而增加额外的权限检查	15
 line printer spooler	行式打印机假脱机程序	System V 中由 lpsched 实现，客户为 lp(1)	15
+network IPC	网络 IPC	第 16 章主题；让不同计算机上的进程相互通信	16
+socket descriptor	套接字描述符	以文件描述符实现，可交给 read、write 等使用	16
+communication endpoint	通信端点	套接字所抽象的对象	16
+communication domain	通信域	socket 的 domain 参数，如 AF_INET、AF_UNIX	16
+socket type	套接字类型	socket 的 type 参数，如 SOCK_STREAM、SOCK_DGRAM	16
+address family	地址族	域常量以 AF_ 开头，见图 16.1	16
+datagram	数据报	SOCK_DGRAM 提供的自包含消息，对应无连接服务	16
+byte stream	字节流	SOCK_STREAM 提供的服务，应用程序看不到消息边界	16
+message boundary	消息边界	字节流不保留，SOCK_SEQPACKET 保留	16
+raw socket	原始套接字	SOCK_RAW，直接访问网络层，需超级用户权限	16
+transmission control protocol	传输控制协议	TCP，AF_INET 域中 SOCK_STREAM 的默认协议	16
+user datagram protocol	用户数据报协议	UDP，AF_INET 域中 SOCK_DGRAM 的默认协议	16
+stream control transmission protocol	流控制传输协议	SCTP，在 Internet 域中提供顺序分组服务	16
+network address	网络地址	16.3 节，标识网络上的计算机	16
+port number	端口号	地址中用于标识该计算机上特定进程的部分	16
+socket address	套接字地址	以 sockaddr 及其派生结构表示，传给套接字函数前需强制转换	16
+byte order	字节序	处理器体系结构的特性，规定字节在较大数据类型内部的排列次序	16
+big-endian	大端	最高的字节地址上存放最低有效字节	16
+little-endian	小端	最低有效字节位于最低的字节地址	16
+most significant byte	最高有效字节	MSB，总是位于左边	16
+least significant byte	最低有效字节	LSB，总是位于右边	16
+network byte order	网络字节序	TCP/IP 协议族规定的大端字节序	16
+host byte order	主机字节序	处理器自身的字节序，与网络字节序之间需转换	16
+dotted-decimal notation	点分十进制记法	a.b.c.d 形式的 IPv4 地址文本表示	16
+canonical name	规范名字	ai_canonname 字段所返回的主机正式名字，区别于别名	16
+host name	主机名	用于查找地址的计算机名字，由 gethostname 取得	16
+name service	名字服务	DNS、NIS 等，取代静态配置文件管理网络配置信息	16
+domain name system	域名系统	DNS，一种名字服务	16
+network number	网络号	getnetent 系列函数返回的网络标识，采用网络字节序	16
+address lookup	地址查找	把主机名、服务名映射为地址，或把地址映射回名字	16
+well-known address	众所周知的地址	服务器保留并登记的地址，供客户联系	16
+peer	对端	与本地套接字通信的另一端，可用 getpeername 查询	16
+connection-oriented	面向连接	交换数据之前须先建立连接，如 SOCK_STREAM	16
+pending connect queue	未决连接队列	已到达但尚未被 accept 取走的连接请求队列	16
+address reuse	地址重用	SO_REUSEADDR 选项允许超时未到即重新绑定同一地址	16
+socket endpoint	套接字端点	地址与套接字关联后形成的通信端点	16
+ancillary data	辅助数据	msghdr 中 msg_control 指向的附加数据，第 17.4 节详述	16
+orderly shutdown	有序关闭	对端不再发送数据后 recv 返回 0 的条件	16
+urgent data	紧急数据	TCP 对带外数据的称呼，只支持一个字节	16
+urgent mark	紧急标记	普通数据流中紧急数据所在的位置，由 sockatmark 检测	16
+socket option	套接字选项	通用、套接字层与协议特定三类选项，由 setsockopt 设置	16
+signal-based I/O	信号驱动 I/O	套接字可读写时递送 SIGIO 的经典异步 I/O 机制	16
+Internet domain	Internet 域	AF_INET 与 AF_INET6 域，使用 TCP/IP 协议族	16
+packet	分组	网络上传输的独立数据单元；无连接服务中可能乱序或丢失	16
+fd-pipe	fd 管道	一对已连接的 UNIX 域套接字构成的全双工管道，由 socketpair 创建，见图 17.1	17
+socket pair	套接字对	彼此相连、可全双工通信的一对 UNIX 域套接字，图 17.1 的主题	17
+stream socket	流套接字	SOCK_STREAM 类型，提供字节流；UNIX 域流套接字用于 fd_pipe 与唯一连接	17
+datagram socket	数据报套接字	SOCK_DGRAM 类型，保留消息边界，一次读出一条消息；UNIX 域数据报可靠且不丢失、不乱序	17
+socket file	套接字文件	绑定地址时在文件系统中创建的 S_IFSOCK 文件，只用于向客户公布名字，关闭套接字时不会自动删除	17
+unique connection	唯一连接	服务器 accept 客户的连接请求之后，客户与服务器之间的专用连接，17.3 节主题	17
+well-known name	众所周知的名字	服务器用 serv_listen 公布的路径名，客户据此联系服务器	17
+connection request	连接请求	客户调用 connect 发出、服务器用 accept 接受的请求	17
+passing file descriptors	传递文件描述符	让发送进程与接收进程共享同一文件表项的机制，17.4 节主题	17
+control message header	控制消息首部	cmsghdr 结构，由 CMSG_* 宏访问其数据	17
+access rights	访问权限	cmsg_type 置为 SCM_RIGHTS 时所传递的内容，只能经 UNIX 域套接字传递	17
+status byte	状态字节	recv_fd 两字节协议的最后一个字节，为 0 表示随附了文件描述符	17
+null byte	空字节	值为 0 的字节，在 send_fd/recv_fd 协议中用作错误消息与状态字节之间的分隔	17
+credentials	凭证	发送进程的 PID、UID、GID；FreeBSD 用 cmsgcred 结构，Linux 用 ucred 结构	17
+client-server protocol	客户-服务器协议	send_fd、send_err、recv_fd 共用的两字节协议：错误消息、空字节、状态字节	17
+reference parameter	引用参数	以指针参数让被调函数回传发送者用户 ID，如 recv_ufd 的 uidptr	17
+open mode	打开模式	open 第二个参数的数值，以 ASCII 十进制形式随请求串发送给服务器	17
+application protocol	应用协议	客户与服务器交换请求与应答的约定，本节的请求形如 open <pathname> <openmode>	17
+argument list	参数表	客户的请求串经 buf_args 切分后得到的 argv 风格指针数组	17
+client array	client 数组	第二版服务器用 Client 结构数组保存各客户的 fd 与 uid，fd 为 −1 表示该条目可用	17
+stale socket	陈旧的套接字	超过 STALE 常量（30 秒）未更新的客户套接字文件，serv_accept 拒绝接受	17
+command-line option	命令行选项	以 − 开头的单字母选项，字母后跟冒号者带一个参数	17
+option string	选项字符串	传给 getopt 的 options 参数，如 "iu:z" 表示 i 与 z 不带参数、u 带参数	17
+getopt	getopt 函数	按单一 UNIX 规范的约定解析命令行选项的函数，支持 optarg、opterr、optind、optopt	17
+identity	身份	凭证所代表的进程身份，内核借此防止应用程序冒充成别的用户	17
