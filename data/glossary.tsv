@@ -505,3 +505,101 @@ lock file	锁文件	通常位于 /var/run，文件名为 name.pid	13
 client-server model	客户-服务器模型	服务器等待客户联系并请求服务	13
 server process	服务器进程	守护进程的常见用途	13
 client	客户	请求服务的一方，服务器可回送应答	13
+advanced I/O	高级 I/O	本章主题：非阻塞 I/O、记录锁、I/O 多路转接、异步 I/O、readv/writev、存储映射 I/O	14
+network flow control	网络流量控制	写操作在网络上被阻塞的原因之一	14
+hard-wired terminal	硬连线终端	与经网络伪终端登录相对的一种登录终端	14
+system console	系统控制台	登录方式之一，影响非阻塞 write 返回的数据量	14
+window system	窗口系统	在终端上运行窗口系统时同样要经过伪终端设备	14
+multiuser system	多用户系统	轮询在此类系统上浪费 CPU 时间	14
+byte-range locking	字节范围锁	比“记录锁”更准确的说法，锁住的是文件中的一段范围	14
+advisory locking	建议性锁	进程自愿遵循的锁，内核不强制检查	14
+mandatory locking	强制性锁	内核检查每次 open、read、write 是否违反锁	14
+mandatory record locking	强制性记录锁	强制性锁在记录锁上的形式；不属于单一 UNIX 规范	14
+enforcement-mode locking	强制模式锁	强制性锁的别称	14
+cooperating process	协作进程	以一致方式使用同一组加锁例程的进程集合	14
+noncooperating process	非协作进程	不使用公认方法访问共享文件的进程	14
+rogue process	越轨进程	不遵守约定、任意写文件的进程	14
+shared read lock	共享读锁	多个进程可同时持有，与独占写锁互斥	14
+exclusive write lock	独占写锁	同一字节范围上只允许一个进程持有	14
+compatibility rule	兼容性规则	决定多个进程的锁请求能否同时成立，见图 14.3	14
+system call trace	系统调用跟踪	truss、strace、dtruss 提供的跟踪功能	14
+front end	前端	包在 vi 之外、负责加锁的包装程序	14
+I/O multiplexing	I/O 多路转接	select、pselect 与 poll 函数	14
+descriptor set	描述符集	fd_set 类型，配合 FD_ZERO、FD_SET、FD_CLR、FD_ISSET 使用	14
+out-of-band data	带外数据	异常条件之一，也由 SIGURG 通知	14
+packet mode	分组模式	伪终端的一种模式，置入该模式后可能产生异常条件	14
+priority band	优先级带	STREAMS 中的优先级概念，poll 事件名含 BAND 字样	14
+end of file	文件结束	read 返回 0 表示；与挂断不同，不会置位 POLLHUP	14
+hangup	挂断	POLLHUP 所表示的条件，与文件结束相区别	14
+interruptibility	可中断性	select、poll 收到信号时的行为，见 14.4 节末小节	14
+timeout	超时	select 与 poll 的时限参数：−1 永远等待，0 立即返回，正值等待指定时间	14
+asynchronous I/O	异步 I/O	提交请求后立即返回，完成时另行通知	14
+asynchronous notification	异步通知	I/O 完成时通过信号或线程函数告知进程	14
+AIO control block	AIO 控制块	aiocb 结构，描述一次异步 I/O 操作	14
+real-time draft standard	实时草案标准	POSIX 异步 I/O 接口的来源	14
+scatter read	分散读	readv 把数据读到多个不连续的缓冲区	14
+gather write	集中写	writev 从多个不连续的缓冲区写出数据	14
+staging buffer	暂存缓冲区	为合并数据而使用的中间缓冲区	14
+memory-mapped I/O	存储映射 I/O	把文件映射到内存，用存取内存代替 read/write	14
+mapped region	映射区	mmap 返回的地址所标识的区域；长度不足一页时按一页提供	14
+protection	保护方式	mmap、mprotect 的 prot 参数，取 PROT_* 的组合	14
+page size	页大小	系统虚拟内存页大小，由 _SC_PAGESIZE 取得	14
+page boundary	页边界	msync、mprotect 等要求地址按页对齐	14
+page fault	页故障	引用尚不存在的内存页时发生，mmap 复制时按页计	14
+private copy	私有副本	MAP_PRIVATE 存储操作所创建的映射文件副本	14
+frame buffer device	帧缓冲设备	引用位图显示器的设备，适合用存储映射 I/O 操作	14
+bitmapped display	位图显示器	帧缓冲设备所对应的显示设备	14
+page management algorithm	页管理算法	决定脏页何时写回文件的系统算法	14
+pipe	管道	由 pipe 函数创建的无名单向通道，15.2 节主题	15
+half duplex	半双工	数据只在一个方向上流动	15
+full duplex	全双工	两个方向可同时传送数据	15
+UNIX domain socket	UNIX 域套接字	图 15.1 中简称 UDS，第 17.2 节详述	15
+named full-duplex pipe	命名全双工管道	以挂载的基于 STREAMS 的管道提供，被标为过时	15
+message queue	消息队列	存放在内核中的消息链表，XSI IPC 之一	15
+semaphore	信号量	控制对共享资源访问的计数器，XSI IPC 之一	15
+shared memory	共享内存	多个进程共享同一内存区域，最快的 IPC 形式	15
+atomic write	原子写	不超过 PIPE_BUF 的写入不会与其他写者交错	15
+pipe buffer	管道缓冲区	内核中管道的缓冲区，大小由 PIPE_BUF 指定	15
+coprocess	协进程	既产生过滤器输入、又读取其输出的程序，15.4 节主题	15
+filter	过滤器	从标准输入读、向标准输出写，用于变换数据流	15
+pager	分页程序	由 PAGER 环境变量指定，默认 /bin/more	15
+pathname expansion	路径名展开	shell 对 *.c 这类模式的展开	15
+history mechanism	历史机制	记住先前输入命令的机制	15
+unnamed pipe	无名管道	只能在有共同祖先的进程间使用，区别于命名管道	15
+well-known FIFO	众所周知的 FIFO	路径名对所有客户都已知的 FIFO，客户据此联系服务器	15
+client-specific FIFO	客户专用 FIFO	每个客户自建，服务器据其所有者判断客户的有效用户 ID	15
+rendezvous point	会合点	不相关进程借以交换数据的会合位置，如众所周知的 FIFO	15
+XSI IPC	XSI IPC	消息队列、信号量与共享内存三类 IPC 的统称	15
+IPC structure	IPC 结构	内核中的消息队列、信号量集或共享内存段	15
+identifier	标识符	IPC 结构在内核中的非负整数名字	15
+project ID	项目 ID	0–255 的字符值，与路径名一起供 ftok 生成键	15
+permission structure	权限结构	ipc_perm 结构描述的权限与所有者信息	15
+flow control	流量控制	缓冲区不足时使发送方睡眠、条件缓解后再唤醒	15
+connectionless	无连接	无需先调用打开函数即可发送消息	15
+record oriented	面向记录	消息保持记录边界，如消息队列	15
+transaction processing system	事务处理系统	Andrade 等人用 System V IPC 构建的系统	15
+busy-wait loop	忙等待循环	无法同时等待多个 IPC 结构时的替代做法	15
+message queue identifier	消息队列标识符	msgget 返回的非负整数，简称队列 ID	15
+message type	消息类型	消息首部的正长整型字段，可用于按类型取消息	15
+semaphore set	信号量集	一个信号量由一组信号量值组成，semget 创建时指定个数	15
+binary semaphore	二元信号量	值只取 0 与 1、控制单个资源的信号量	15
+counting semaphore	计数信号量	值可大于 1，表示可用的资源单位数	15
+named semaphore	命名信号量	以名字访问，任何知道名字的进程都可使用	15
+unnamed semaphore	无名信号量	只存在于内存中，须由共享该内存的线程或进程使用	15
+semaphore ID	信号量 ID	semget 返回的标识符，代替键用于后续调用	15
+semaphore operation	信号量操作	sembuf 数组中的一项，由 sem_op 值指定动作	15
+semaphore adjustment value	信号量调整值	SEM_UNDO 下内核为每个进程记录的资源调整量	15
+undo feature	undo 特性	进程终止时内核撤销其信号量调整的机制	15
+shared memory segment	共享内存段	XSI 共享内存的匿名内存段，由 shmid_ds 描述	15
+attach	附加	shmat 把共享内存段映射进进程的地址空间	15
+detach	分离	shmdt 解除共享内存段与进程地址空间的关联	15
+attachment count	附加次数	shmid_ds 的 shm_nattch 字段	15
+low boundary address multiple	低边界地址倍数	SHMLBA，总是 2 的幂，用于向下舍入附加地址	15
+anonymous memory mapping	匿名内存映射	mmap 指定 MAP_ANON、描述符为 −1 得到的无名区域	15
+full-duplex pipe	全双工管道	两端都可读写的管道，可由 UNIX 域套接字提供	15
+half-duplex pipe	半双工管道	数据只在一个方向上流动的管道	15
+option class	选项类别	单一 UNIX 规范中按功能划分的可选类别	15
+locking primitive	加锁原语	基于二元信号量、可跨线程加锁解锁的互斥原语	15
+process-shared mutex attribute	进程共享互斥量属性	PTHREAD_PROCESS_SHARED，使不同进程的线程共享互斥量	15
+open server	开放式服务器	服务器代替客户打开文件，从而增加额外的权限检查	15
+line printer spooler	行式打印机假脱机程序	System V 中由 lpsched 实现，客户为 lp(1)	15

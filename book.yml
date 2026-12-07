@@ -22,3 +22,5 @@ chapters:
   - {num: 11, src: c11.md, vol: 0, zh: 线程, en: Threads}
   - {num: 12, src: c12.md, vol: 0, zh: 线程控制, en: Thread Control}
   - {num: 13, src: c13.md, vol: 0, zh: 守护进程, en: Daemon Processes}
+  - {num: 14, src: c14.md, vol: 0, zh: 高级 I/O, en: Advanced I/O}
+  - {num: 15, src: c15.md, vol: 0, zh: 进程间通信, en: Interprocess Communication}
