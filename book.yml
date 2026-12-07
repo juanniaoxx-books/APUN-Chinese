@@ -14,7 +14,9 @@ chapters:
   - {num: 3, src: c3.md, vol: 0, zh: 文件 I/O, en: File I/O}
   - {num: 4, src: c4.md, vol: 0, zh: 文件和目录, en: Files and Directories}
   - {num: 5, src: c5.md, vol: 0, zh: 标准 I/O 库, en: Standard I/O Library}
+  - {num: 6, src: c6.md, vol: 0, zh: 系统数据文件和信息, en: System Data Files and Information}
   - {num: 7, src: c7.md, vol: 0, zh: 进程环境, en: Process Environment}
   - {num: 8, src: c8.md, vol: 0, zh: 进程控制, en: Process Control}
   - {num: 9, src: c9.md, vol: 0, zh: 进程关系, en: Process Relationships}
   - {num: 10, src: c10.md, vol: 0, zh: 信号, en: Signals}
+  - {num: 11, src: c11.md, vol: 0, zh: 线程, en: Threads}

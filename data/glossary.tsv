@@ -378,3 +378,73 @@ segmentation fault	段错误	试图修改只读段内容时产生的信号	5
 memory stream	内存流	没有底层文件、只在内存缓冲区之间传送字节的流	5
 mapped file	映射文件	用 mmap 映射到内存的文件	5
 Alloc Stream Interface (ASI)	分配流接口	基于映射文件、力求减少数据复制的 I/O 库	5
+user database	用户数据库	POSIX.1 对口令文件的称法，字段定义在 <pwd.h> 的 passwd 结构中	6
+group database	组数据库	POSIX.1 对组文件的称法，字段定义在 <grp.h> 的 group 结构中	6
+password entry	口令文件条目	口令文件中以冒号分隔的一行，对应一个 passwd 结构	6
+comment field	注释字段	口令文件中存放用户姓名、办公地点与电话的字段，可由 finger 读取	6
+shadow password file	影子口令文件	存放加密口令的文件；Linux/Solaris 为 /etc/shadow，FreeBSD 为 /etc/master.passwd	6
+one-way encryption algorithm	单向加密算法	只能由明文算出密文、无法反推出明文的口令算法	6
+password aging	口令老化	影子口令文件中控制口令定期更改的机制	6
+keyed lookup	键控查找	按键值（用户名、用户 ID 等）查找记录的例程	6
+login accounting	登录记账	用 utmp、wtmp 记录当前登录与全部登录、注销	6
+utmp file	utmp 文件	跟踪当前登录用户的记录文件，Linux 中位于 /var/run/utmp	6
+wtmp file	wtmp 文件	跟踪所有登录与注销的记录文件，Linux 中位于 /var/log/wtmp	6
+login record	登录记录	utmp/wtmp 中的二进制记录，Version 7 中为 20 字节	6
+system logging facility	系统日志设施	Mac OS X 10.5 起提供原 wtmp 信息的机制	6
+system identification	系统标识	uname 返回的主机名、操作系统名、发行版本与硬件类型等信息	6
+fully qualified domain name	完全限定域名	主机在 TCP/IP 网络上的完整名字	6
+clock ID	时钟标识符	clockid_t 类型的时钟标识，标准值见图 6.8	6
+clock resolution	时钟分辨率	clock_getres 取得的时钟最小计时单位	6
+leap second	闰秒	使 tm_sec 可取到 60 的秒调整	6
+locale	语言环境	影响 strftime、strptime 等函数输出的本地化设置	6
+time zone	时区	由 TZ 环境变量指定，localtime、mktime、strftime 受其影响	6
+daylight saving time	夏令时	localtime 依据 TZ 与当日规则判断 tm_isdst	6
+Directory Services	目录服务	Mac OS X 多用户模式下提供用户与组账户信息的守护进程	6
+single-user mode	单用户模式	系统维护时进入的模式，通常不启用任何系统服务	6
+hashed version	散列版本	FreeBSD 由口令文件生成的 /etc/pwd.db、/etc/spwd.db	6
+Network Information Service (NIS)	网络信息服务	集中编辑用户与组数据库并分发到各服务器	6
+Lightweight Directory Access Protocol (LDAP)	轻量级目录访问协议	提供类似 NIS 的目录服务	6
+time and date routines	时间和日期例程	6.10 节介绍的 time、clock_gettime、strftime 等函数	6
+thread of control	控制线程	亦称线程；同一进程的各线程共享地址空间与文件描述符	11
+multithreaded programming	多线程编程	与单线程进程相对	11
+uniprocessor	单处理器	多线程的好处不依赖处理器数目	11
+multiprocessor	多处理器	多处理器之间常交错总线周期	11
+multicore	多核	示例为 8 核系统	11
+synchronous programming model	同步编程模型	每个线程按同步模型处理一类事件	11
+throughput	吞吐量	多线程可改善程序的整体吞吐量	11
+consistency	一致性	多个线程共享资源时必须保证的数据视图一致	11
+execution context	执行上下文	线程所表示的执行环境信息	11
+thread-specific data	线程私有数据	每线程一份的数据，详见第 12.6 节	11
+thread-start routine	线程启动例程	即 pthread_create 的 start_rtn	11
+thread pool	线程池	由若干工作线程组成，从工作队列取作业	11
+master thread	主线程	把作业放入工作队列的线程	11
+worker thread	工作线程	只取出以自己线程 ID 标记的作业	11
+work queue	工作队列	主线程与工作线程之间的作业队列	11
+thread attribute	线程属性	pthread_attr_t，见第 12.3 节	11
+detached state	分离状态	终止时资源立即回收，不能再 join	11
+thread cleanup handler	线程清理处理程序	由 pthread_cleanup_push/pop 注册，按逆序调用	11
+mutual exclusion	互斥	一次只允许一个线程访问共享数据	11
+mutex	互斥量	pthread_mutex_t	11
+reference count	引用计数	保证对象在所有线程用完之前不被释放	11
+lock ordering	锁顺序	所有线程按同一顺序加锁以避免死锁	11
+hash list	散列表	由 hashlock 互斥量保护的 fh 链表	11
+hash bucket	散列桶	fh 数组的每个元素	11
+locking granularity	锁粒度	过粗导致阻塞，过细增加开销	11
+memory cycle	内存周期	写操作跨多个内存周期时可能被读到中间状态	11
+bus cycle	总线周期	多处理器交错总线周期，破坏顺序一致性	11
+sequentially consistent	顺序一致	线程操作可解释为某种全局次序	11
+reader–writer lock	读写锁	pthread_rwlock_t，亦称共享-独占锁	11
+shared–exclusive lock	共享-独占锁	读写锁的别称	11
+shared mode	共享模式	以读模式加锁	11
+exclusive mode	独占模式	以写模式加锁	11
+condition variable	条件变量	pthread_cond_t，为线程提供会合点	11
+rendezvous	会合	条件变量使等待的线程在此与发信号者会合	11
+spin lock	自旋锁	pthread_spinlock_t，忙等待而非睡眠	11
+busy waiting	忙等待	自旋锁在拿不到锁时的等待方式	11
+nonpreemptive kernel	不可抢占内核	中断处理程序不能睡眠，只能用自旋锁	11
+starvation	饥饿	源源不断的读者使等待的写者得不到锁	11
+barrier	屏障	pthread_barrier_t，等待所有协作线程到达同一点	11
+barrier count	屏障计数	pthread_barrier_init 的 count 参数	11
+process-shared attribute	进程共享属性	pshared 参数，PTHREAD_PROCESS_SHARED 或 PTHREAD_PROCESS_PRIVATE	11
+process-shared	进程共享	不同进程的线程也可获取同一把锁	11
+Thread Process-Shared Synchronization option	线程进程共享同步选项	单一 UNIX 规范中已为强制选项	11

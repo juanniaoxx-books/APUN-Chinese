@@ -77,10 +77,12 @@ nav:
       - 第 3 章　文件 I/O: chapters/ch03.md
       - 第 4 章　文件和目录: chapters/ch04.md
       - 第 5 章　标准 I/O 库: chapters/ch05.md
+      - 第 6 章　系统数据文件和信息: chapters/ch06.md
       - 第 7 章　进程环境: chapters/ch07.md
       - 第 8 章　进程控制: chapters/ch08.md
       - 第 9 章　进程关系: chapters/ch09.md
       - 第 10 章　信号: chapters/ch10.md
+      - 第 11 章　线程: chapters/ch11.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
