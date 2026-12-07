@@ -4,8 +4,8 @@ book:
   edition: 第三版
   authors: W. Richard Stevens、Stephen A. Rago
   publisher: Addison-Wesley, 2013
-  site_url: https://juanniaoxx.github.io/APUN-Chinese/
-  repo: https://github.com/juanniaoxx/APUN-Chinese
+  site_url: https://juanniaoxx-books.github.io/APUN-Chinese/
+  repo: https://github.com/juanniaoxx-books/APUN-Chinese
 volumes:
   - {"no": 第一卷, zh: 正文, en: Main}
 chapters:
