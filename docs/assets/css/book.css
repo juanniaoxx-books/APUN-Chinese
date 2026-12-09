@@ -529,6 +529,13 @@ body {
   color: var(--book-accent);
 }
 
+/* Material 的「已复制」提示框挂在 body 下，内部仍带 .md-typeset，
+   会被正文颜色覆盖，导致黑底黑字/白底白字。这里强制使用反色。 */
+.md-dialog__inner,
+.md-typeset .md-dialog__inner {
+  color: var(--md-default-bg-color) !important;
+}
+
 /* ---------- 7. 提示框 ---------- */
 .md-typeset .admonition {
   font-size: inherit;
