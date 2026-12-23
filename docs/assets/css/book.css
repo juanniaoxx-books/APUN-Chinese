@@ -30,6 +30,7 @@
   --book-bg-soft: #f7f6f2;
   --book-scale: 1;
   --book-header-h: 3.5rem;
+  --book-sidebar-w: 13rem;
 
   --md-text-font: var(--book-sans);
   --md-code-font: var(--book-mono);
@@ -2017,7 +2018,169 @@ body {
   text-align: left;
 }
 
+/* @@book-sidebar-responsive@@ */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar {
+    top: var(--book-header-h);
+  }
+
+  /* 只在宽屏启用单栏目录；窄屏继续显示原来的整本书抽屉。 */
+  .md-sidebar--primary {
+    width: var(--book-sidebar-w);
+  }
+
+  .md-sidebar--secondary {
+    display: none !important;
+  }
+
+  /* 左栏只留当前导航路径（卷 → 章 → 当前页）；用 :has() 限定，
+     首页等没有当前项的页面仍保留整本书导航，避免侧栏变空。
+     只处理带 data-md-level 的整书导航，不能误伤内嵌的本页目录。 */
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary
+    > .md-nav__list > .md-nav__item:not(.md-nav__item--active) {
+    display: none;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary
+    .md-nav[data-md-level] > .md-nav__list
+    > .md-nav__item:not(.md-nav__item--active) {
+    display: none;
+  }
+
+  /* Material 自带的嵌入式目录原来只给窄屏/集成模式用，这里恢复显示。 */
+  .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav--secondary {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .md-nav--primary .md-nav--secondary > .md-nav__list {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 原 sticky 标题会盖住章节下划线，换成普通流里的小标题。 */
+  .md-nav--primary .md-nav__item--active > .md-nav--secondary > .md-nav__title {
+    display: none;
+  }
+  .md-nav--primary .md-nav__item--active > .md-nav--secondary::before {
+    content: "本页目录";
+    display: block;
+    margin: 0.35rem 0 0.2rem;
+    font-family: var(--book-sans);
+    font-size: 11.4px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.09em;
+    color: var(--book-faint);
+  }
+
+  /* 有下级的当前项是「卷」这类上级标题；没有下级的活动项才是
+     当前章/当前页。这样扁平的 SICP 与深一级的《高效 C++》也能用。 */
+  .md-nav--primary > .md-nav__list
+    > .md-nav__item--active:has(.md-nav__item--active) > label.md-nav__link {
+    display: block;
+    margin: 0 0 0.15rem;
+    padding: 0 0 0.2rem;
+    font-size: 11.6px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    color: var(--book-faint);
+  }
+  .md-nav--primary > .md-nav__list
+    > .md-nav__item--active:not(:has(.md-nav__item--active)) > a.md-nav__link,
+  .md-nav--primary .md-nav[data-md-level] > .md-nav__list
+    > .md-nav__item--active:not(:has(.md-nav__item--active)) > a.md-nav__link {
+    display: block;
+    margin: 0 0.55rem 0.55rem 0;
+    padding: 0 0 0.55rem;
+    border-bottom: 1px solid var(--book-rule);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--book-ink);
+  }
+
+  /* 本页目录：紧凑行距，一级条目深一点，子级缩进且更淡。 */
+  .md-nav--primary .md-nav--secondary .md-nav__link {
+    align-items: flex-start;
+    margin: 0 0.55rem 0 0;
+    padding: 0.16rem 0;
+    font-size: 12.8px;
+    line-height: 1.6;
+    color: var(--book-faint);
+  }
+  .md-nav--primary .md-nav--secondary
+    > .md-nav__list > .md-nav__item > .md-nav__link {
+    color: var(--book-muted);
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__link:hover,
+  .md-nav--primary .md-nav--secondary .md-nav__link--active {
+    color: var(--book-accent);
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__link--active {
+    font-weight: 600;
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__item--nested > .md-nav {
+    padding-left: 0.82rem;
+  }
+  .md-nav--primary .md-nav--secondary
+    .md-nav__item--nested > .md-nav .md-nav__link {
+    font-size: 12.1px;
+  }
+
+  /* 正文紧接左栏开始，原来的右栏位置不再留给目录；首页等隐藏侧栏的
+     页面继续沿用主题原本的居中布局。 */
+  .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-left: 1.6rem;
+    margin-right: auto;
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar {
+    top: 0;
+  }
+
+  .md-sidebar--secondary,
+  .md-sidebar--secondary:not([hidden]) {
+    display: none;
+  }
+
+  .md-sidebar--primary {
+    width: 17rem;
+  }
+
+  [dir="ltr"] .md-sidebar--primary {
+    left: -17rem;
+  }
+
+  [dir="rtl"] .md-sidebar--primary {
+    right: -17rem;
+  }
+
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(17rem);
+  }
+
+  [dir="rtl"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(-17rem);
+  }
+}
+
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-content__inner {
+    max-width: 48.5rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* @@/book-sidebar-responsive@@ */
+
 /* ---------- 19. 打印 ---------- */
 @media print {
   .md-header,
   .md-sidebar,
+
