@@ -358,3 +358,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    from split_sections import split_long_chapters
+    split_long_chapters()

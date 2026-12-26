@@ -32,6 +32,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -81,7 +82,31 @@ nav:
       - 第 7 章　进程环境: chapters/ch07.md
       - 第 8 章　进程控制: chapters/ch08.md
       - 第 9 章　进程关系: chapters/ch09.md
-      - 第 10 章　信号: chapters/ch10.md
+      - 第 10 章　信号:
+          - "章首与导读": chapters/ch10/index.md
+          - "10.1 引言": chapters/ch10/101-引言.md
+          - "10.2 信号概念": chapters/ch10/102-信号概念.md
+          - "10.3 signal 函数": chapters/ch10/103-signal-函数.md
+          - "10.4 不可靠信号": chapters/ch10/104-不可靠信号.md
+          - "10.5 被中断的系统调用": chapters/ch10/105-被中断的系统调用.md
+          - "10.6 可重入函数": chapters/ch10/106-可重入函数.md
+          - "10.7 SIGCLD 语义": chapters/ch10/107-sigcld-语义.md
+          - "10.8 可靠信号的术语与语义": chapters/ch10/108-可靠信号的术语与语义.md
+          - "10.9 kill 与 raise 函数": chapters/ch10/109-kill-与-raise-函数.md
+          - "10.10 alarm 与 pause 函数": chapters/ch10/1010-alarm-与-pause-函数.md
+          - "10.11 信号集": chapters/ch10/1011-信号集.md
+          - "10.12 sigprocmask 函数": chapters/ch10/1012-sigprocmask-函数.md
+          - "10.13 sigpending 函数": chapters/ch10/1013-sigpending-函数.md
+          - "10.14 sigaction 函数": chapters/ch10/1014-sigaction-函数.md
+          - "10.15 sigsetjmp 与 siglongjmp 函数": chapters/ch10/1015-sigsetjmp-与-siglongjmp-函数.md
+          - "10.16 sigsuspend 函数": chapters/ch10/1016-sigsuspend-函数.md
+          - "10.17 abort 函数": chapters/ch10/1017-abort-函数.md
+          - "10.18 system 函数": chapters/ch10/1018-system-函数.md
+          - "10.19 sleep、nanosleep 与 clock_nanosleep 函数": chapters/ch10/1019-sleepnanosleep-与-clock_nanosleep-函数.md
+          - "10.20 sigqueue 函数": chapters/ch10/1020-sigqueue-函数.md
+          - "10.21 作业控制信号": chapters/ch10/1021-作业控制信号.md
+          - "10.22 信号名与信号编号": chapters/ch10/1022-信号名与信号编号.md
+          - "10.23 小结": chapters/ch10/1023-小结.md
       - 第 11 章　线程: chapters/ch11.md
       - 第 12 章　线程控制: chapters/ch12.md
       - 第 13 章　守护进程: chapters/ch13.md
@@ -125,3 +150,4 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js

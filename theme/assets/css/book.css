@@ -2296,3 +2296,240 @@ body {
 @media print {
   .md-header,
   .md-sidebar,
+/* ---------- 19. 按小节分页阅读 ---------- */
+/* 小节页使用带标题的成对翻页卡片，不再重复显示 Material 的页脚翻页。 */
+body:has(.section-pager) .md-footer__inner {
+  display: none;
+}
+
+.md-typeset .section-context {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2em;
+  margin: 0.2em 0 0.6em;
+  font-family: var(--book-sans);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--book-faint);
+  text-indent: 0;
+}
+
+.md-typeset .section-context a,
+.md-typeset .section-context a:hover {
+  border-bottom: none;
+}
+
+.md-typeset .section-back {
+  color: var(--book-accent);
+  white-space: nowrap;
+}
+
+.md-typeset .section-context > span {
+  text-align: right;
+}
+
+.md-typeset .section-meta {
+  justify-content: flex-start;
+  margin: -0.2em 0 2.4em;
+  padding-bottom: 1em;
+}
+
+.md-typeset .chapter-map-note {
+  margin: 1.8em 0 1.2em;
+  padding: 0.75em 1em;
+  border-left: 3px solid var(--book-accent);
+  background: var(--book-bg-soft);
+  color: var(--book-muted);
+  font-family: var(--book-sans);
+  font-size: 13px;
+  line-height: 1.8;
+  text-indent: 0;
+}
+
+.md-typeset .chapter-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65em 0.9em;
+  margin: 1em 0 1.4em;
+  font-family: var(--book-sans);
+  text-indent: 0;
+}
+
+.md-typeset .chapter-part-pair {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border: 1px solid var(--book-rule);
+  border-radius: 4px;
+  background: var(--md-default-bg-color);
+  break-inside: avoid;
+}
+
+.md-typeset .chapter-part-main {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  min-width: 0;
+  padding: 0.78em 0.8em;
+  color: var(--book-ink) !important;
+  border-bottom: none !important;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.md-typeset .chapter-part-main:hover,
+.md-typeset .chapter-part-ex:hover,
+.md-typeset .chapter-part-end:hover {
+  background: var(--book-bg-soft);
+}
+
+.md-typeset .part-no {
+  flex: none;
+  min-width: 2.2em;
+  font-family: var(--book-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--book-accent);
+}
+
+.md-typeset .part-title {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.md-typeset .part-kind {
+  flex: none;
+  margin-left: auto;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--book-faint);
+}
+
+.md-typeset .chapter-part-ex {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0 0.75em;
+  border-left: 1px solid var(--book-rule) !important;
+  border-bottom: none !important;
+  color: var(--book-muted) !important;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.md-typeset .chapter-part-ex:hover {
+  color: var(--book-accent) !important;
+}
+
+.md-typeset .chapter-part-orphan {
+  display: block;
+}
+
+.md-typeset .chapter-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.2em 0 2.6em;
+  font-family: var(--book-sans);
+  text-indent: 0;
+}
+
+.md-typeset .chapter-part-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.42em 0.72em;
+  border: 1px solid var(--book-rule) !important;
+  border-radius: 4px;
+  color: var(--book-muted) !important;
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.md-typeset .chapter-part-end:hover {
+  color: var(--book-accent) !important;
+}
+
+.md-typeset .section-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em;
+  margin: 3.2em 0 1em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--book-rule);
+  font-family: var(--book-sans);
+  text-indent: 0;
+}
+
+.md-typeset .section-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  min-width: 0;
+  padding: 0.78em 0.9em;
+  border: 1px solid var(--book-rule) !important;
+  border-radius: 4px;
+  background: var(--book-bg-soft);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.md-typeset .section-pager__link:hover {
+  border-color: var(--book-accent) !important;
+}
+
+.md-typeset .section-pager__link > span {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--book-faint);
+}
+
+.md-typeset .section-pager__link strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--book-ink);
+}
+
+.md-typeset .section-pager__next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+@media screen and (max-width: 44em) {
+  .md-typeset .section-context {
+    display: block;
+  }
+
+  .md-typeset .section-context > span {
+    display: block;
+    margin-top: 0.15em;
+    text-align: left;
+  }
+
+  .md-typeset .chapter-parts {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .section-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .section-pager__next {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
