@@ -4,6 +4,7 @@
  * - 插图点击放大
  * - 右下角「回到顶部」小圆钮
  * - 页头「四卷 / 附录」下拉菜单
+ * - 左栏「本页目录」的当前小节高亮
  */
 (function () {
   "use strict";
@@ -14,6 +15,8 @@
 
   var SCALES = [0.94, 1, 1.08];
   var STORE_KEY = "book-scale-index";
+  var sidebarTocEntries = [];
+  var sidebarTocBound = false;
 
   function applyScale(idx) {
     var i = Math.max(0, Math.min(SCALES.length - 1, idx));
@@ -143,6 +146,62 @@
     update();
   }
 
+  function updateSidebarToc() {
+    if (!sidebarTocEntries.length) { return; }
+    var header = document.querySelector(".md-header");
+    var edge = (header ? header.getBoundingClientRect().height : 0) + 96;
+    var current = null;
+    sidebarTocEntries.forEach(function (entry) {
+      if (entry.heading.getBoundingClientRect().top <= edge) { current = entry; }
+    });
+    sidebarTocEntries.forEach(function (entry) {
+      entry.link.classList.toggle("md-nav__link--active", entry === current);
+      if (entry === current) {
+        entry.link.setAttribute("aria-current", "location");
+      } else {
+        entry.link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function buildSidebarToc() {
+    var toc = document.querySelector(".md-nav--primary .md-nav--secondary");
+    sidebarTocEntries = [];
+    if (!toc) { return; }
+
+    toc.querySelectorAll('a.md-nav__link[href^="#"]').forEach(function (link) {
+      var id;
+      try {
+        id = decodeURIComponent(link.getAttribute("href").slice(1));
+      } catch (e) {
+        return;
+      }
+      var heading = document.getElementById(id);
+      if (heading) { sidebarTocEntries.push({ link: link, heading: heading }); }
+    });
+    sidebarTocEntries.sort(function (a, b) {
+      return a.heading.getBoundingClientRect().top - b.heading.getBoundingClientRect().top;
+    });
+
+    if (!sidebarTocBound) {
+      sidebarTocBound = true;
+      var ticking = false;
+      var requestUpdate = function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            updateSidebarToc();
+          });
+        }
+      };
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+      window.addEventListener("hashchange", requestUpdate);
+    }
+    updateSidebarToc();
+  }
+
   function buildDropdowns() {
     var drops = document.querySelectorAll(".booknav-drop");
     if (!drops.length) { return; }
@@ -175,6 +234,7 @@
     buildProgress();
     buildZoom();
     buildBackTop();
+    buildSidebarToc();
     buildDropdowns();
   }
 
