@@ -5,6 +5,7 @@
  * - 右下角「回到顶部」小圆钮
  * - 页头「四卷 / 附录」下拉菜单
  * - 左栏「本页目录」的当前小节高亮
+ * - 左栏底部的上一页 / 下一页快捷导航
  */
 (function () {
   "use strict";
@@ -202,6 +203,67 @@
     updateSidebarToc();
   }
 
+  function buildSidebarPager() {
+    var sidebar = document.querySelector(".md-sidebar--primary");
+    if (!sidebar) { return; }
+
+    var existing = sidebar.querySelector(":scope > .book-sidebar-pager");
+    if (existing) { existing.parentNode.removeChild(existing); }
+
+    var prev = document.querySelector(".md-footer__link--prev");
+    var next = document.querySelector(".md-footer__link--next");
+    if (!prev && !next) { return; }
+
+    var pager = document.createElement("nav");
+    pager.className = "book-sidebar-pager";
+    pager.setAttribute("aria-label", "章节翻页");
+    var pageHeading = document.querySelector(".md-content h1");
+    var pageIsChapter = !!(pageHeading && pageHeading.textContent.indexOf("章") !== -1);
+
+    function appendItem(direction, source) {
+      var isPrev = direction === "prev";
+      var hasLink = !!source;
+      var item = document.createElement(hasLink ? "a" : "span");
+      item.className = "book-sidebar-pager__link book-sidebar-pager__link--" + direction;
+      if (!hasLink) {
+        item.classList.add("is-disabled");
+        item.setAttribute("aria-hidden", "true");
+      }
+
+      var title = "";
+      if (hasLink) {
+        item.setAttribute("href", source.getAttribute("href"));
+        var sourceTitle = source.querySelector(".md-footer__title .md-ellipsis");
+        title = sourceTitle ? sourceTitle.textContent.replace(/\s+/g, " ").trim() : "";
+        if (title) { item.setAttribute("title", title); }
+        var aria = source.getAttribute("aria-label");
+        if (aria) { item.setAttribute("aria-label", aria); }
+      }
+
+      var arrow = document.createElement("span");
+      arrow.className = "book-sidebar-pager__arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = isPrev ? "←" : "→";
+      var label = document.createElement("span");
+      label.className = "book-sidebar-pager__label";
+      var isChapter = title.indexOf("章") !== -1 || (!hasLink && pageIsChapter);
+      label.textContent = (isPrev ? "上一" : "下一") + (isChapter ? "章" : "页");
+
+      if (isPrev) {
+        item.appendChild(arrow);
+        item.appendChild(label);
+      } else {
+        item.appendChild(label);
+        item.appendChild(arrow);
+      }
+      pager.appendChild(item);
+    }
+
+    appendItem("prev", prev);
+    appendItem("next", next);
+    sidebar.appendChild(pager);
+  }
+
   function buildDropdowns() {
     var drops = document.querySelectorAll(".booknav-drop");
     if (!drops.length) { return; }
@@ -235,6 +297,7 @@
     buildZoom();
     buildBackTop();
     buildSidebarToc();
+    buildSidebarPager();
     buildDropdowns();
   }
 

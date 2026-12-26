@@ -2012,6 +2012,10 @@ body {
 }
 
 /* @@book-sidebar-responsive@@ */
+.book-sidebar-pager {
+  display: none;
+}
+
 @media screen and (min-width: 76.25em) {
   .md-sidebar {
     top: var(--book-header-h);
@@ -2129,6 +2133,122 @@ body {
   .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner {
     margin-left: 1.6rem;
     margin-right: auto;
+  }
+
+  /* 左栏占满 header 以下的高度：卷/章标题固定在上方，只有目录列表滚动；
+     底部翻页条固定在栏底，不再依赖把正文滚到底才能看到后面的小节。 */
+  .md-sidebar--primary:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--book-header-h));
+    height: calc(100dvh - var(--book-header-h));
+    padding: 0;
+    overflow: hidden;
+  }
+  .md-sidebar--primary:not([hidden]) > .md-sidebar__scrollwrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    margin: 0 0.2rem;
+    padding: 0.8rem 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  body:has(.md-nav--primary .md-nav__item--active)
+    .md-sidebar--primary:not([hidden]) > .md-sidebar__scrollwrap {
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-sidebar--primary .md-sidebar__inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary > .md-nav__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary .md-nav__item--active {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary .md-nav__item--active
+    > .md-nav:not(.md-nav--secondary) {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.md-nav--primary .md-nav__item--active) .md-nav--primary .md-nav__item--active
+    > .md-nav:not(.md-nav--secondary) > .md-nav__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav--secondary {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .md-nav--primary .md-nav--secondary > .md-nav__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  /* 左栏底部章节翻页条。JS 会从页脚已有的上一页/下一页链接生成。 */
+  .md-sidebar--primary:not([hidden]) > .book-sidebar-pager {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin: 0 0.2rem;
+    padding: 0.6rem 0.8rem 0.7rem;
+    border-top: 1px solid var(--book-rule);
+    font-family: var(--book-sans);
+    font-size: 11.6px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .book-sidebar-pager__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    min-width: 0;
+    color: var(--book-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 0;
+  }
+  .book-sidebar-pager__link:hover {
+    color: var(--book-accent);
+  }
+  .book-sidebar-pager__link--next {
+    margin-left: auto;
+  }
+  .book-sidebar-pager__arrow {
+    font-size: 15px;
+    line-height: 1;
+  }
+  .book-sidebar-pager__link.is-disabled {
+    opacity: 0.38;
+    pointer-events: none;
   }
 }
 
