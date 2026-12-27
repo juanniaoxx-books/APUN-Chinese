@@ -755,16 +755,16 @@ def _rewrite_nav_config(text: str, splits):
 def _nav_reading_order(text: str, chapter_slugs):
     """从当前导航中读出整章顺序；导航已经被拆过时从嵌套条目推回章顺序。"""
     order = []
-    for match in _nav_flat_lines(text):
-        slug = match.group("slug")
+    for line in text.splitlines():
+        match = NAV_FLAT_RE.match(line)
+        slug = match.group("slug") if match else None
+        if slug is None:
+            nested = re.search(
+                r"chapters/([^/\s]+)/(?:index|[^/\s]+)\.md", line
+            )
+            slug = nested.group(1) if nested else None
         if slug in chapter_slugs and slug not in order:
             order.append(slug)
-    if not order:
-        # mkdocs.yml 已经是拆分后的结构（例如数据系统概念的导航是静态的）。
-        for line in text.splitlines():
-            match = re.search(r"chapters/([^/\s]+)/(?:index|[^/\s]+)\.md", line)
-            if match and match.group(1) in chapter_slugs and match.group(1) not in order:
-                order.append(match.group(1))
     if not order:
         order = sorted(chapter_slugs)
     return order

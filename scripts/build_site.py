@@ -360,3 +360,5 @@ if __name__ == "__main__":
     main()
     from split_sections import split_long_chapters
     split_long_chapters()
+    from link_internal_refs import link_internal_refs
+    link_internal_refs()

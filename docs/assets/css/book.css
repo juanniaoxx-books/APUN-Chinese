@@ -2541,3 +2541,79 @@ body:has(.section-pager) .md-footer__inner {
     text-align: left;
   }
 }
+/* ---------- 20. 交叉引用与脚注预览 ---------- */
+.md-typeset h4,
+.md-typeset figure[id],
+.md-typeset a[id]:not(.headerlink),
+.md-typeset .footnote li {
+  scroll-margin-top: 5rem;
+}
+
+.md-typeset .footnote-ref {
+  scroll-margin-top: 5rem;
+}
+
+.md-typeset .footnote li:target {
+  background: var(--book-bg-soft);
+  box-shadow: inset 3px 0 0 var(--book-accent);
+  border-radius: 2px;
+  padding: 0.25em 0.55em;
+}
+
+.md-typeset .footnote::before {
+  content: "脚注";
+  display: block;
+  margin-bottom: 0.55em;
+  font-family: var(--book-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--book-faint);
+}
+
+.book-footnote-pop {
+  position: fixed;
+  z-index: 250;
+  max-width: min(36rem, calc(100vw - 1.25rem));
+  padding: 0.65rem 0.85rem 0.75rem;
+  border: 1px solid var(--book-rule);
+  border-radius: 4px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 10px 30px #00000026;
+  font-family: var(--book-serif);
+  font-size: 13px;
+  line-height: 1.78;
+  text-align: left;
+  text-indent: 0;
+}
+
+.book-footnote-pop[hidden] {
+  display: none !important;
+}
+
+.book-footnote-pop__label {
+  display: block;
+  margin-bottom: 0.25em;
+  font-family: var(--book-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--book-faint);
+}
+
+.book-footnote-pop__body {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--book-ink);
+  text-indent: 0;
+}
+
+.book-footnote-pop__body p {
+  margin: 0;
+  text-indent: 0;
+}
+
+.book-footnote-pop__body a {
+  color: var(--book-accent);
+}
